@@ -1,0 +1,84 @@
+{
+ "rows": [
+  {
+   "label": "3x3x3 square-turn",
+   "states": 663552,
+   "D": 15,
+   "mu": 10.134340841924736,
+   "tightness": 1.4801159970805924,
+   "bound": 20,
+   "excess": 5,
+   "model_D": 13,
+   "model_mu": 8.78886645311504,
+   "model_err": -0.13276387776929766,
+   "exact": true
+  },
+  {
+   "label": "Pyraminx (no tips)",
+   "states": 933120,
+   "D": 11,
+   "mu": 7.795497680360168,
+   "tightness": 1.4110709092651257,
+   "bound": 15,
+   "excess": 4,
+   "model_D": 11,
+   "model_mu": 7.629486073163484,
+   "model_err": -0.021295831774144545,
+   "exact": true
+  },
+  {
+   "label": "Skewb",
+   "states": 3149280,
+   "D": 11,
+   "mu": 8.363554959722528,
+   "tightness": 1.3152301925406298,
+   "bound": 16,
+   "excess": 5,
+   "model_D": 12,
+   "model_mu": 8.31258127020364,
+   "model_err": -0.006094739589130215,
+   "exact": true
+  },
+  {
+   "label": "2x2x2 HTM",
+   "states": 3674160,
+   "D": 11,
+   "mu": 8.755578623570727,
+   "tightness": 1.2563418676165055,
+   "bound": 17,
+   "excess": 6,
+   "model_D": 12,
+   "model_mu": 8.361992104207957,
+   "model_err": -0.04495265661862755,
+   "exact": true
+  },
+  {
+   "label": "2x2x2 QTM",
+   "states": 3674160,
+   "D": 14,
+   "mu": 10.666388689221126,
+   "tightness": 1.3125342051473936,
+   "bound": 21,
+   "excess": 7,
+   "model_D": 14,
+   "model_mu": 9.936668648072175,
+   "model_err": -0.06841303672782587,
+   "exact": true
+  },
+  {
+   "label": "3x3x3 HTM *",
+   "states": 43252003274489856000,
+   "D": 20,
+   "mu": 18.3189,
+   "tightness": 1.0917686105606779,
+   "bound": 36,
+   "excess": 16,
+   "model_D": 22,
+   "model_mu": 17.61006457656903,
+   "model_err": -0.03869421326777094,
+   "exact": false
+  }
+ ],
+ "bias": -0.05203572595779946,
+ "bias_large_n": -0.03953866155083864
+}

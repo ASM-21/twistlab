@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "twistlab: computational research on twisty puzzles"
+abstract: >-
+  A research monorepo covering twisty-puzzle diameter bounds, algorithm
+  optimality, execution-time modelling, and fewest-moves search. Puzzles are
+  derived from 3D geometry rather than hand-typed permutations, and results are
+  validated against published God's numbers, group orders from Schreier-Sims,
+  and known-parameter recovery.
+authors:
+  - family-names: "SURNAME"
+    given-names: "Andrew"
+version: 1.0.0
+date-released: 2026-09-03
+license: MIT
+repository-code: "https://github.com/USERNAME/twistlab"
+keywords:
+  - Rubik's cube
+  - speedcubing
+  - group theory
+  - Cayley graph
+  - God's number
+  - fewest moves

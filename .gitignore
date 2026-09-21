@@ -1,0 +1,21 @@
+# Generated caches. All rebuild from source; none are results.
+# NOTE: comments must be on their own lines. A trailing "# ..." on a pattern
+# line is part of the pattern, not a comment, so it matches nothing -- that
+# mistake committed a 30MB cache here once.
+twistlab/fmc/block_graph.pkl
+twistlab/fmc/cycles.pkl
+twistlab/fmc/domino_prune.npz
+*.pkl
+*.npz
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+.idea/
+.vscode/

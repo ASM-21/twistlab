@@ -25,7 +25,7 @@ implementation of the same core problem.
 An insertion's cost is not the length of the algorithm. It is the length of
 the algorithm minus what cancels against its neighbours, and that depends
 entirely on *where* it goes. So the ranking must be on spliced length, never
-on algorithm length — an easy mistake, since the algorithm is what you look
+on algorithm length, an easy mistake, since the algorithm is what you look
 up.
 
 `moves.py` cancels exactly, including the case naive implementations miss:
@@ -62,7 +62,7 @@ This is the load-bearing observation. The required insertion at every slot is
 a *different conjugate* of the same cycle, so one database of 3-cycles serves
 all slots, and the slots are genuinely different problems rather than one
 problem tried in several places. A test asserts the conjugates really do
-differ — if they collapsed to one permutation, searching slots would be
+differ, if they collapsed to one permutation, searching slots would be
 pointless.
 
 ## The database
@@ -92,7 +92,7 @@ correctly regardless.
 
 ## What searching slots is worth
 
-Benchmarked on skeletons constructed to leave a *known* 3-cycle — pick `W` and
+Benchmarked on skeletons constructed to leave a *known* 3-cycle, pick `W` and
 `X`, define the scramble as `S = X·W^-1`, and `S·W = X` by construction. That
 gives ground truth before the finder runs, which scrambling at random and
 hoping does not.
@@ -107,7 +107,7 @@ hoping does not.
 `gap` is the cost of not searching: moves between the best slot and the worst
 one that still admits an insertion. It averages 3-4 and reaches 8-9. In an
 event where the record is 16 and means sit near 20, three moves is not a
-detail — it is the difference between a good result and an ordinary one. The
+detail, it is the difference between a good result and an ordinary one. The
 gap grows with skeleton length, because a longer skeleton offers more places
 to cancel against.
 
@@ -176,3 +176,12 @@ What remains is joining the stages: take each optimal block solve, extend to a
 tested individually; the end-to-end generator is not finished, so the
 `fmc.skeletons` entry point is a working sketch rather than a competitive
 solver.
+
+
+## Shortest edge orientation (FINDINGS.md finding 5)
+
+`dr.py` builds exact EO and DR tables; `search.py` finds the exact best total to
+the domino state by IDA*; `axes.py` repeats that under all six axis
+assignments. The figures, including the rescoping from a fixed axis to all
+axes, are in FINDINGS.md finding 5 and `results/eo.json`. Test it on your own
+scrambles with `twistlab eo --scrambles your_scrambles.txt`.

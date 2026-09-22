@@ -1,4 +1,8 @@
-"""A generative model of a competitor's career, with known parameters.
+"""SUBSTITUTION NOTICE: real WCA results were unreachable during development,
+so this module GENERATES synthetic careers. Nothing it produces is observed
+data, and every result derived from it carries provenance="simulated".
+
+A generative model of a competitor's career, with known parameters.
 
 Why simulate when real data exists
 ----------------------------------
@@ -30,6 +34,8 @@ estimator bias can be separated rather than argued about.
 """
 
 from __future__ import annotations
+
+PROVENANCE = "simulated"
 
 from dataclasses import dataclass, field
 

@@ -1,0 +1,35 @@
+"""twistlab command line.
+
+    twistlab findings        print the citable findings
+    twistlab dmu             exact D/mu across enumerable groups
+    twistlab eo [--scrambles FILE]   shortest-EO test, all six axis assignments
+    twistlab audit-obtm54    independent audit of the 4x4x4 OBTM <= 54 claim
+"""
+
+from __future__ import annotations
+
+import pathlib
+import sys
+
+
+def main(argv=None) -> None:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    cmd = argv.pop(0) if argv else "help"
+    if cmd == "findings":
+        print((pathlib.Path(__file__).resolve().parents[1] / "FINDINGS.md").read_text())
+    elif cmd == "dmu":
+        from twistlab.solvers.diameter.sweep import main as m
+        m()
+    elif cmd == "eo":
+        from twistlab.fmc.axes import main as m
+        sys.argv = ["twistlab eo"] + argv
+        m()
+    elif cmd == "audit-obtm54":
+        from twistlab.audit.obtm54 import main as m
+        m()
+    else:
+        print(__doc__)
+
+
+if __name__ == "__main__":
+    main()

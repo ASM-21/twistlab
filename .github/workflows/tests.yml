@@ -22,6 +22,9 @@ jobs:
       - run: pip install -r requirements.txt pytest
       # fast suite only; the slow suite runs full BFS over million-state
       # groups and takes several minutes
+      - run: pip install .
+      - name: claims check (prose must match results/)
+        run: python scripts/check_claims.py
       - run: python -m pytest -q
       - name: slow suite (main only)
         if: github.ref == 'refs/heads/main' && matrix.python-version == '3.12'

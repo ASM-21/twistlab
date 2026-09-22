@@ -177,3 +177,24 @@ def fit_with_correction(n, singles, averages, k: int = 5,
     est_cv = cv_from_single_average_ratio(singles / averages, k)
     factors = np.interp(est_cv, cvs, to_mean)
     return fit_curve(n, singles / factors, form=form)
+
+
+class InsufficientUnits(ValueError):
+    """Raised instead of returning a degenerate population estimate."""
+
+
+def require_independent_units(series_by_unit: dict, min_units: int = 30,
+                              min_points: int = 8) -> dict:
+    """Refuse to fit a population learning curve on too few competitors.
+
+    Checks independent units, not field presence. A single-subject source
+    (one cuber's 235,000 practice solves exists publicly, for instance) passes
+    every schema check and then yields a zero-width interval, because the
+    variation that matters here is between people, not within one person.
+    """
+    usable = {u: s for u, s in series_by_unit.items() if len(s) >= min_points}
+    if len(usable) < min_units:
+        raise InsufficientUnits(
+            f"{len(usable)} competitors with >= {min_points} competitions; "
+            f"need {min_units}. Refusing rather than returning a degenerate fit.")
+    return usable

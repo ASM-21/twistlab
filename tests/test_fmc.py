@@ -284,3 +284,29 @@ def test_published_phase2_layers_are_recorded():
 
     assert PHASE2_LAYERS == [6, 18, 270, 3654, 45646, 632858, 9044007]
     assert sum(PHASE2_LAYERS) == 9_726_459
+
+
+def test_axis_relabellings_cover_all_six_assignments():
+    from twistlab.fmc.axes import orientations
+    o = orientations()
+    assert sorted(o) == sorted(f"{a}/{b}" for a in ("UD", "RL", "FB")
+                               for b in ("UD", "RL", "FB") if a != b)
+
+
+def test_analytics_refuses_single_subject_sources():
+    """A single-subject source passes field checks and returns a degenerate
+    interval; the population fit must refuse instead."""
+    import pytest
+    from twistlab.analytics.curves import InsufficientUnits, require_independent_units
+    one_person = {"2012WEYE01": list(range(5000))}
+    with pytest.raises(InsufficientUnits):
+        require_independent_units(one_person)
+    many = {f"p{i}": list(range(10)) for i in range(40)}
+    assert len(require_independent_units(many)) == 40
+
+
+def test_modeled_modules_declare_provenance():
+    from twistlab.analytics import simulate
+    from twistlab.ergonomics import model
+    assert simulate.PROVENANCE == "simulated"
+    assert model.PROVENANCE == "model_uncalibrated"

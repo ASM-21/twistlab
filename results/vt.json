@@ -1,0 +1,12 @@
+{
+ "provenance": "exact_group_theory",
+ "G_equals_24_N_H": true,
+ "H": 95551488,
+ "masked_states": 25515,
+ "masked_eccentricities": [
+  8,
+  9
+ ],
+ "masked_vertex_transitive": false,
+ "stabilizer_normal": false
+}

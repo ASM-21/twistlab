@@ -74,82 +74,20 @@ error. It is the method's ceiling, not a run quality issue.
 
 ## The finding
 
-`D/mu` falls monotonically toward 1 as the group grows: 1.48 at 6.6e5 states,
-1.09 at 4.3e19. Equivalently the bound-to-truth ratio `2mu/D` climbs 1.33 →
-1.36 → 1.45 → 1.55 → 1.80.
+**Rescoped.** An earlier version of this section said D/mu falls monotonically
+toward 1 as the group grows. On five groups that looked true. `sweep.py` adds
+six more exactly enumerable groups chosen to vary size and branching
+independently, and the claim failed: sorted by size, D/mu rises three times,
+and the same 2x2x2 group gives 1.256 or 1.313 depending only on the metric.
 
-The mechanism is visible in Hirata's tables (arXiv:2404.07337) and in our own
-BFS counts: the distance distribution concentrates hard near the diameter as
-`N` grows, so almost every state sits within a move or two of the worst case
-and `mu -> D`. **The demigod method therefore approaches its own worst case,
-the full factor of 2, exactly as puzzles get larger.** It is tightest on the
-puzzles where we already know the answer by BFS and loosest on the ones we
-care about.
+What survives, stated in FINDINGS.md finding 1 and checked against
+`results/dmu.json`: across 11 exact groups D/mu stays between 1.256 and 1.481,
+so the demigod bound overshoots by 35 to 59 percent even with a perfect solver;
+there is a tendency to fall with size (Spearman -0.70) but not a law; and the
+only large group with a known diameter, the 3x3x3, sits at 1.092 or above.
 
-That extrapolation is now a computation. `model.py` implements Hirata's
-coupon-collector recursion, which predicts the whole distance distribution;
-`study.py` checks its predicted *mean* (the quantity the demigod bound
-consumes, and which Hirata never validates) against our exact means:
-
-| puzzle | D | model D | mu | model mu | error |
-|---|---|---|---|---|---|
-| 3x3x3 square-turn | 15 | 13 | 10.134 | 8.789 | -13.3% |
-| Pyraminx | 11 | 11 | 7.795 | 7.629 | -2.1% |
-| Skewb | 11 | 12 | 8.364 | 8.313 | -0.6% |
-| 2x2x2 HTM | 11 | 12 | 8.756 | 8.362 | -4.5% |
-| 2x2x2 QTM | 14 | 14 | 10.666 | 9.937 | -6.8% |
-| 3x3x3 HTM | 20 | 22 | 18.319 | 17.610 | -3.9% |
-
-The error is negative in every case: the model **understates** `mu`, by 4.0%
-on average across the N > 1e6 rows. Since the bound is `2*mu`, understating
-`mu` understates the bound, so a projection built on this model flatters the
-method and any finding that the bound is too weak survives.
-
-`project.py` applies that measured correction and projects (our
-implementation reproduces Hirata's published diameters exactly, which is the
-check that it is faithful):
-
-| puzzle | N | r | model D | Hirata | mu | bound | vs D |
-|---|---|---|---|---|---|---|---|
-| 4x4x4 HTM | 7.40e45 | 20.67 | 41 | 41 | 36.5 | **72** | 1.76x |
-| 4x4x4 QTM | 7.40e45 | 14.30 | 48 | 48 | 41.5 | **83** | 1.73x |
-| 5x5x5 HTM | 2.83e74 | 28.08 | 58 | 58 | 53.8 | 107 | 1.84x |
-| 5x5x5 QTM | 2.83e74 | 19.23 | 68 | 68 | 60.6 | 121 | 1.78x |
-| Megaminx HTM | 1.01e68 | 27.13 | 54 | — | 49.5 | 99 | 1.83x |
-
-Every bound lands at 1.7x to 1.8x the conjectured diameter, confirming the
-extrapolation. On the 4x4x4 that is **72 HTM / 83 QTM** against constructive
-bounds of 67 to 82 already published, so a *flawless* run roughly ties what is
-already known.
-
-With the best solver actually available it is worse than that. Because the
-bound is `2 * (solver mean)`, a target bound is a hard ceiling on average
-solution length:
-
-| puzzle | bound | needs solver mean | best available |
-|---|---|---|---|
-| 4x4x4 QTM | 83 | 41.5 | 65.0 (CayleyPy, 94% solved) |
-| Megaminx HTM | 99 | 49.5 | none published |
-
-CayleyPy (Chervov et al., NeurIPS 2025 spotlight, arXiv:2502.13266, MIT
-licensed with released weights) is state of the art on large cubes. Reaching
-the 83-move ceiling needs a solver averaging 42; the best available averages
-65, so the bound you could certify today is `2 x 65 = 130`, roughly 2.7x the
-conjectured diameter and well past the constructive bounds. **The binding
-constraint is solver optimality**, not sampling and not the concentration
-inequality, which is where the brief put all its effort.
-
-### A byproduct: a Megaminx diameter estimate
-
-Hirata covers only the 2x2x2 through 5x5x5. Feeding our own exact Megaminx
-level counts (1, 48, 1536, 43520, 1180800, computed with `twistlab/core/`) into his
-recursion gives **54 HTM**, apparently the first coupon-collector estimate for
-this puzzle. The model runs +1 long on the large-N puzzles where truth is
-known, so the corrected estimate is about **53**.
-
-The depth-2 count is confirmed independently from dodecahedron combinatorics:
-each face is non-adjacent to 6 of the other 11, non-adjacent faces share no
-pieces and therefore commute, giving `48*44 - 36*16 = 1536`.
+The concentration argument below is still the reason to expect the bound to
+be loose on large puzzles, but it is an argument, not a measured trend.
 
 ## Where the slack actually goes
 

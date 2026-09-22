@@ -107,7 +107,7 @@ Sune and Antisune at the top; both A-perms and the Z-perm at the bottom.
 
 Timing data, and nothing else. The model structure is complete and its
 parameters are seven scalars that a few hundred timed executions would pin
-down — the calibration target is small and the experiment is cheap. Until then
+down, the calibration target is small and the experiment is cheap. Until then
 this module ranks, it does not measure.
 
 Two extensions worth noting once calibrated: the same DP handles OLL and any

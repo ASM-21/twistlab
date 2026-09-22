@@ -1,156 +1,121 @@
-# twistlab
+# twistlab: the demigod diameter bound overshoots every enumerable twisty puzzle by 35 to 59 percent
 
 ![twistlab](assets/social-preview.png)
 
-**Measuring things about twisty puzzles that were previously assumed.**
-
-Seven results so far: a published diameter bound gets looser exactly where you
-need it and may not even apply to the 4x4x4; WCA records systematically hide
-improvement rather than exaggerate it; shorter algorithms are not faster ones;
-and taking the shortest edge-orientation step, the standard opening move in
-fewest-moves solving, is the wrong choice 85% of the time.
-
-Every puzzle is derived from 3D geometry rather than hand-typed permutation
-tables, and every result is checked against something external — a published
-God's number, a group order from Schreier-Sims, or a parameter the experiment
-knew in advance. Where a result did not survive that check, it is retracted in
-place rather than quietly removed.
-
-[![tests](https://github.com/USERNAME/twistlab/actions/workflows/tests.yml/badge.svg)](https://github.com/USERNAME/twistlab/actions/workflows/tests.yml)
-![python](https://img.shields.io/badge/python-3.10%2B-blue)
-![license](https://img.shields.io/badge/license-MIT-green)
-
-**[→ Read the findings](FINDINGS.md)**
+twistlab measures things about twisty puzzles that are usually assumed, and
+checks each measurement against something it did not choose: a published
+God's number, a group order from Schreier-Sims, or an independent
+implementation. Every puzzle is derived from 3D geometry rather than typed in
+as a permutation table.
 
 ```bash
-git clone https://github.com/USERNAME/twistlab && cd twistlab
-pip install -r requirements.txt
-python -m pytest -q                      # 111 tests, under a minute
+git clone https://github.com/ASM-21/twistlab && cd twistlab
+pip install .
+twistlab findings
 ```
-
-```python
-from twistlab.core import get_puzzle, puzzle_order
-
-meg = get_puzzle("megaminx")             # built from dodecahedron geometry
-puzzle_order(meg, meg.face_names)        # 1.00670e68, matching the published count
-```
-
-## What's here
-
-| module | what it does | headline |
-|---|---|---|
-| `twistlab/core/` | puzzles derived from 3D geometry, 2x2 through 7x7 plus Skewb, Pyraminx, Megaminx | state counts match published values exactly |
-| `twistlab/algdb/` | OLL/PLL cases generated from first principles, meet-in-the-middle optimality | exactly 57 OLL + 21 PLL falls out, as it must |
-| `twistlab/solvers/diameter/` | how loose is the "demigod" diameter bound? | it approaches its worst case as puzzles grow |
-| `twistlab/solvers/minkwitz/` | complete solver with a deterministic diameter bound | 660 HTM for the Megaminx, from generic machinery |
-| `twistlab/analytics/` | WCA learning-curve estimation | best-of-5 **masks** improvement, biasing rates ~12% low |
-| `twistlab/ergonomics/` | execution time from a grip state machine | none of algdb's move-count wins is a robust time win |
-| `twistlab/fmc/` | fewest-moves insertion finder | searching slots saves 3-4 moves, up to 9 |
-
-Also `twistlab/solvers/demigod_bound/`, the statistical layer plus the
-vertex-transitivity check that decided the 4x4x4 attempt should be dropped.
-
-Every module has its own README with the full method, the numbers, and the
-bugs that were subtle enough to be worth recording.
 
 ## Findings
 
-**The demigod bound gets looser exactly where you need it.** Merino &
-Subercaseaux (FUN 2026) bound a vertex-transitive graph's diameter by
-`D < 2μ`. Nobody had measured how loose that step is. Complete BFS on every
-group small enough to enumerate — reproducing Pyraminx 11, Skewb 11, 2x2x2
-11/14, 3x3x3 square-turn 15 from scratch — gives exact means, so the slack is
-measured rather than assumed. `D/μ` falls monotonically toward 1 as groups
-grow (1.48 at 6.6e5 states, 1.09 at 4.3e19), so the method approaches its
-worst-case factor of 2 precisely on the puzzles whose diameters are unknown.
+Five exact results. The full argument, with scope conditions and the
+literature each one builds on, is in **[FINDINGS.md](FINDINGS.md)**.
 
-**And on the 4x4x4 its hypothesis may not even hold.** Interchangeable centres
-make the visible-state graph a Schreier coset graph whose colour stabilizer is
-non-normal (verified: `|G| = 24·N·(4!)⁶/2`). An enumerable puzzle with the same
-defect is *provably* not vertex-transitive. Both load-bearing facts break.
+| # | result | scope |
+|---|---|---|
+| 1 | The demigod bound `2 mu` overshoots the true diameter by 35 to 59 percent on every exactly enumerable group, and the overshoot is not a function of size | 11 groups, up to 3,674,160 states |
+| 2 | On the 4x4x4 the bound's vertex-transitivity hypothesis fails, because interchangeable centres make the colour stabilizer non-normal | every NxNxN, N >= 4 |
+| 3 | On enumerable groups the bound's error is structural, not statistical: sampling costs nothing, the factor of two costs 4 to 6 moves | exact `mu` |
+| 4 | The 4x4x4 OBTM <= 54 composition step holds under an independent implementation, and the claim's retained artifacts match its own hash manifest | composition and integrity only |
+| 5 | Taking the shortest edge orientation is suboptimal in 77% of random scrambles (95% CI 63 to 87%), even when the solver picks the axis | 44 scrambles |
 
-**The error is in the solver, not the sampling.** Running the real pipeline
-with an exact distance table as the solver pins solver error to zero: the
-Hoeffding pad contributes ~0.12 moves at 200k samples, against +4 to +6 from
-the factor-of-2 step. Every move of solver overshoot costs exactly two moves of
-bound.
+Findings 1 and 5 were **rescoped in place** after adversarial re-runs; the
+superseded wording is in the git history. One earlier claim is **retracted**
+at the bottom of FINDINGS.md.
 
-**A WCA `single` is the best of five attempts, which masks improvement.**
-Erratic beginners are flattered more than consistent experts, so early times
-are pulled down harder and fitted learning rates come out ~12% low — the
-opposite direction from what selection effects suggest. Correcting via the
-single/average ratio (same five attempts, so it reads spread directly) brings
-parameter recovery to +1.1%.
+## The thread across them
 
-**Move count is not execution time.** `algdb` proved nine taught PLL
-algorithms beatable on move count. Under a grip cost model with every
-parameter perturbed ±50%, *none* survives as a robust time win: two are
-robustly slower, seven undecided. The case saving eight moves is a coin flip;
-the case saving one move is the most robustly worse.
+Each result is a case where a convenient summary misleads: twice the mean
+distance as a stand-in for the diameter, the shortest edge orientation as a
+stand-in for the shortest solution, and (in the modeled results) a WCA single
+as a stand-in for skill and move count as a stand-in for speed. The
+measurements say how far each proxy drifts and under what conditions.
 
-### Retracted
+## Why you can trust the numbers
 
-An earlier version claimed the 660 HTM Megaminx bound was the first published
-for that puzzle. **It is not.** The published bound is 116 (Botz), with 194
-older and 48 as the counting lower bound, all on speedsolving.com rather than
-arXiv, which is why the first literature pass missed it. 660 is 5.7x worse.
+- **External anchors.** Every breadth-first search reproduces its published
+  diameter where one exists; every generated group matches its published order; the OBTM audit
+  shares no code with the claim it checks.
+- **Guarded prose.** `scripts/check_claims.py` recomputes every figure quoted
+  in the README and FINDINGS.md from `results/` and fails CI on drift, on a
+  deleted caveat, on an overclaiming phrase outside a quotation, or on a
+  modeled figure appearing among the findings. Each guard is tested by
+  injecting the failure it catches.
+- **Provenance is a field.** Every results file declares whether it is exact,
+  deterministic, published, or modeled.
+- **Literature searched after the fact.** [LITERATURE.md](LITERATURE.md)
+  records what was searched, what was already known, and what that changed.
 
-What remains true is narrower: 116 comes from a purpose-built multi-stage
-solver, while 660 comes from a generic algorithm applied to a puzzle definition
-derived from dodecahedron geometry, with no Megaminx-specific reasoning
-anywhere. The same code gives 45 for the Pyraminx unmodified. That measures the
-cost of generality, not the Megaminx.
+## Modeled, not measured
 
-## Reproducing
-
-```bash
-python -m twistlab.solvers.diameter.study        # exact BFS + model validation
-python -m twistlab.solvers.diameter.pipeline     # error decomposition against truth
-python -m twistlab.solvers.minkwitz.run --puzzle megaminx --checkpoint chain.json
-python -m twistlab.analytics.validate            # parameter recovery
-python -m twistlab.ergonomics.robustness         # which verdicts survive ±50%
-python -m twistlab.fmc.bench                     # what searching slots is worth
-```
-
-Two results ship precomputed because they take many minutes to rebuild:
-`twistlab/solvers/minkwitz/megaminx_chain.json` (self-validating — permutations are
-recomputed from stored words on load) and `twistlab/algdb/algs.sqlite`. Caches under
-`twistlab/fmc/*.pkl` are gitignored and rebuild on first use.
+Two results rest on simulated data or an uncalibrated model: a best-of-five
+WCA single biasing fitted learning rates, and a grip model finding no robust
+speed win among shorter algorithms. Both are in
+[MODELED.md](MODELED.md), labelled as not citable, with what would make each
+real.
 
 ## The one open blocker
 
-`analytics/` has never run on real data, and that is the only place a result
-here is limited by something outside the code.
+`twistlab/analytics/` has never run on real WCA data, so its result stays
+modeled. The WCA export host is not reachable from the environment this was
+built in. Seven other routes were tried:
 
-The estimator is built, tested, and validated by parameter recovery in
-simulation, but the WCA export host is not reachable from the sandbox this was
-developed in, and no GitHub-hosted mirror carrying per-competitor result
-series was findable either. On an unrestricted machine this is a download and
-an afternoon of plumbing; see ROADMAP item 2 for the loader spec, including
-the v2 schema change (`results.value1-5` became a `result_attempts` table)
-that breaks most existing WCA analysis code.
+| source | reachable | why not used |
+|---|---|---|
+| WCA export, worldcubeassociation.org | no | host not reachable |
+| wca-rest-api mirror | partly | publishes through its own domain |
+| `rudy-reyn/WCA-Statistics` | yes | scripts only, no data committed |
+| `birthdayboycaleb/speedcubing-improvement-analysis` | yes | per-competitor summary only; the per-competition file is gitignored, there are no singles, and no license |
+| `SAuroux/wca-analysis` (one cuber's practice solves) | yes | no license, personal data of a named person, and a single subject cannot support a population estimate |
+| `@wca/helpers` on npm | yes | per-competition format, not longitudinal |
+| PyPI | yes | no package carries the data |
 
-Everything else below is a scoped limit rather than a blocker.
+On an unrestricted machine this is a download: fetch the export, write the
+loader described in ROADMAP.md, and rerun `twistlab/analytics/validate.py`.
+The analysis refuses to run on fewer than 30 independent competitors rather
+than return a degenerate interval.
 
-## Status and limits
+Separately, the 3.45 GB phase-1 payload for the OBTM claim is reachable but
+unused, for size rather than access.
 
-Stated plainly, because several of these bound what the results mean:
+## Contribute
 
-- `twistlab/analytics/` has **never run on real data**. The WCA export host was
-  unreachable during development, so the estimator is validated by parameter
-  recovery in simulation. Export v2 also replaced `results.value1-5` with a
-  `result_attempts` table, which breaks most v1-era analysis code.
-- `twistlab/ergonomics/` is **uncalibrated**. Its seven parameters are plausible
-  seconds, not fitted ones, so no single predicted time means anything. Only
-  verdicts stable under ±50% perturbation are reported.
-- `twistlab/fmc/` finishes skeletons and solves 2x2x2 blocks exactly, but the
-  **end-to-end skeleton generator is unfinished**. Domino Reduction
-  (`twistlab/fmc/dr.py`, `twistlab/fmc/search.py`) is a **draft with no tests** and did not
-  finish a run inside the development time budget.
-- The Megaminx bound is **not competitive** with the published one; see above.
+[CONTRIBUTING.md](CONTRIBUTING.md) lists scoped first contributions that do not
+need the blocked data. The most valuable one takes a single command: run
+finding 5 on your own scrambles.
 
-See [ROADMAP.md](ROADMAP.md) for what to do about each.
+```bash
+twistlab eo --scrambles your_scrambles.txt
+```
+
+## Layout
+
+| module | what it does |
+|---|---|
+| `twistlab/core/` | puzzles derived from 3D geometry, 2x2 through 7x7, Skewb, Pyraminx, Megaminx |
+| `twistlab/solvers/diameter/` | exact BFS, D/mu sweep, demigod pipeline |
+| `twistlab/solvers/demigod_bound/` | vertex-transitivity checks |
+| `twistlab/solvers/minkwitz/` | generic complete solver with a deterministic bound |
+| `twistlab/audit/` | independent checks of other people's published claims |
+| `twistlab/fmc/` | insertion finder, exact block solver, Domino Reduction, axis sweep |
+| `twistlab/algdb/` | OLL and PLL cases from first principles, proven-optimal search |
+| `twistlab/analytics/` | learning-curve estimator (modeled; see blocker) |
+| `twistlab/ergonomics/` | grip-state execution model (modeled, uncalibrated) |
+
+## Cite
+
+See [CITATION.cff](CITATION.cff); cite the tagged release `v1.0`. Maintained by
+Andrew Morrissey ([ORCID 0009-0004-8758-2687](https://orcid.org/0009-0004-8758-2687)).
 
 ## License
 
-MIT.
+Apache-2.0 for the code. Third-party work referenced here keeps its own terms;
+see [NOTICE](NOTICE).

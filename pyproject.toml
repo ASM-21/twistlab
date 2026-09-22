@@ -1,15 +1,16 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "twistlab"
 version = "1.0.0"
-description = "Computational research on twisty puzzles: diameter bounds, algorithm optimality, execution-time modelling, and fewest-moves search"
+description = "Exact tests of twisty-puzzle claims: the demigod bound overshoots every enumerable group by 35-59%; shortest EO is suboptimal in 77% of random scrambles"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { file = "LICENSE" }
-authors = [{ name = "Andrew" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Andrew Morrissey" }]
 keywords = [
     "rubiks-cube", "speedcubing", "group-theory", "cayley-graph",
     "gods-number", "megaminx", "fewest-moves", "combinatorial-search",
@@ -17,8 +18,7 @@ keywords = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Mathematics",
 ]
 dependencies = ["numpy>=1.24", "scipy>=1.10", "sympy>=1.12"]
@@ -26,9 +26,12 @@ dependencies = ["numpy>=1.24", "scipy>=1.10", "sympy>=1.12"]
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
 
+[project.scripts]
+twistlab = "twistlab.__main__:main"
+
 [project.urls]
-Homepage = "https://github.com/USERNAME/twistlab"
-Issues = "https://github.com/USERNAME/twistlab/issues"
+Homepage = "https://github.com/ASM-21/twistlab"
+Issues = "https://github.com/ASM-21/twistlab/issues"
 
 [tool.setuptools.packages.find]
 include = ["twistlab*"]

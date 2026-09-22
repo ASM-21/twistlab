@@ -1,0 +1,122 @@
+{
+ "rows": [
+  {
+   "label": "3x3x3 <U2,R2,F2>",
+   "states": 2592,
+   "D": 14,
+   "mu": 9.4543,
+   "D_over_mu": 1.481,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "3x3x3 <U,R2>",
+   "states": 14400,
+   "D": 20,
+   "mu": 14.5705,
+   "D_over_mu": 1.373,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "2x2x2 <U,R> HTM",
+   "states": 29160,
+   "D": 14,
+   "mu": 9.7948,
+   "D_over_mu": 1.429,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "2x2x2 <U,R> QTM",
+   "states": 29160,
+   "D": 17,
+   "mu": 12.0052,
+   "D_over_mu": 1.416,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "3x3x3 <U2,R2,F2,D2>",
+   "states": 165888,
+   "D": 16,
+   "mu": 11.6346,
+   "D_over_mu": 1.375,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "Pyraminx <U,L,R>",
+   "states": 311040,
+   "D": 12,
+   "mu": 8.9241,
+   "D_over_mu": 1.345,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "3x3x3 square-turn",
+   "states": 663552,
+   "D": 15,
+   "mu": 10.1343,
+   "D_over_mu": 1.48,
+   "in_original_five": true,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "Pyraminx",
+   "states": 933120,
+   "D": 11,
+   "mu": 7.7955,
+   "D_over_mu": 1.411,
+   "in_original_five": true,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "Skewb",
+   "states": 3149280,
+   "D": 11,
+   "mu": 8.3636,
+   "D_over_mu": 1.315,
+   "in_original_five": true,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "2x2x2 HTM",
+   "states": 3674160,
+   "D": 11,
+   "mu": 8.7556,
+   "D_over_mu": 1.256,
+   "in_original_five": true,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "2x2x2 QTM",
+   "states": 3674160,
+   "D": 14,
+   "mu": 10.6664,
+   "D_over_mu": 1.313,
+   "in_original_five": true,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "3x3x3 HTM",
+   "states": 43252003274489856000,
+   "D": 20,
+   "mu": 18.3189,
+   "in_original_five": true,
+   "provenance": "published_bound",
+   "D_over_mu": 1.092
+  }
+ ],
+ "exact_groups": 11,
+ "exact_min": 1.256,
+ "exact_max": 1.481,
+ "exact_max_states": 3674160,
+ "overshoot_min_pct": 35,
+ "overshoot_max_pct": 59,
+ "increases_when_sorted_by_size": 3,
+ "spearman_logN_vs_ratio": -0.7,
+ "cube3_D_over_mu_lower_bound": 1.092,
+ "provenance": "exact_bfs"
+}

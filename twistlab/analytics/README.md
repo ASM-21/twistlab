@@ -67,8 +67,8 @@ corrected   +1.1%
 ```
 
 The first version of this correction assumed consistency improves linearly
-over a career. That is wrong — consistency tracks the power-law decay, so a
-linear assumption over-corrects mid-career — and it made things worse than
+over a career. That is wrong, consistency tracks the power-law decay, so a
+linear assumption over-corrects mid-career, and it made things worse than
 doing nothing, landing near -37%. Inferring spread per competition from the
 data needs no assumption about how it evolves. This is the reason the v2
 `result_attempts` change matters: the correction depends on per-competition
@@ -97,7 +97,7 @@ Two of the three proposed tests run straight into this.
 
 *Does a step-change in improvement rate line up with algorithm-set adoption?*
 asks about precisely the biased quantity, and learning a full algorithm set
-improves consistency as much as speed — so the artefact moves in step with the
+improves consistency as much as speed, so the artefact moves in step with the
 hypothesis and will manufacture the step being looked for.
 
 *Do methods differ in variance after controlling for mean time?* is worse:
@@ -105,13 +105,13 @@ consistency is the very thing distorting the singles, so variance and mean
 cannot be treated as separable without correcting first.
 
 *Is there a plateau near the world-record boundary?* is the safest of the
-three, since it concerns `t0` rather than `rate` — but `t0` is understated by
+three, since it concerns `t0` rather than `rate`, but `t0` is understated by
 13% naive, so the plateau will appear lower than it is.
 
 ## Status
 
 The estimator is validated; the pipeline has never seen real data. The next
-step is a v2 loader (TSV zip → per-competitor series of competition date,
+step is a v2 loader (TSV zip to per-competitor series of competition date,
 single, average) and a rerun of `validate.py` against a held-out slice of real
 histories to check the residual structure matches the simulator's assumptions,
 particularly lognormality of attempt times, which is assumed here and is

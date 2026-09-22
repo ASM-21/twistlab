@@ -4,7 +4,7 @@
 
 The graphic is not decoration: it is the actual BFS depth distribution of five
 puzzle groups, taken from twistlab/solvers/diameter/_bfs_cache.json. The way
-each ridge crowds against its own right edge IS finding #1 -- the distance
+each ridge crowds against its own right edge: the distance
 distribution concentrates near the diameter, which is why D/mu falls toward 1
 and the demigod bound approaches its worst case on large puzzles.
 
@@ -98,7 +98,7 @@ def main():
            font=f_small, fill=DIM)
 
     d.rectangle([M, 508, M + 36, 509], fill=FAINT)
-    d.text((M, 530), "EXACT BFS  ·  5 PUZZLE GROUPS  ·  111 TESTS",
+    d.text((M, 530), "EXACT BFS  ·  GROUP THEORY  ·  CITABLE v1.0",
            font=font("GeistMono-Bold.ttf", 14), fill=(92, 104, 118))
 
     # vertical hairline separating the two halves
@@ -150,7 +150,7 @@ def main():
     cap = "DISTANCE FROM SOLVED  →"
     d.text((x0 + 2, bot + 34), cap,
            font=font("GeistMono-Regular.ttf", 13), fill=(84, 96, 110))
-    note = "each ridge crowds its own right edge: that is the finding"
+    note = "exact BFS depth distributions, not samples"
     f_n = font("InstrumentSans-Italic.ttf", 14)
     d.text((x1 - d.textlength(note, font=f_n), bot + 33), note,
            font=f_n, fill=(96, 108, 122))

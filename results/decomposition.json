@@ -1,0 +1,29 @@
+{
+ "provenance": "deterministic",
+ "samples": 200000,
+ "delta": 1e-06,
+ "rows": [
+  {
+   "label": "Pyraminx",
+   "D": 11,
+   "mu": 7.7955,
+   "C": 21.0,
+   "pad": 0.12,
+   "ceiling": 15,
+   "bound": 15,
+   "structural": 4,
+   "sampling": 0
+  },
+  {
+   "label": "2x2x2 HTM",
+   "D": 11,
+   "mu": 8.7556,
+   "C": 22.0,
+   "pad": 0.13,
+   "ceiling": 17,
+   "bound": 17,
+   "structural": 6,
+   "sampling": 0
+  }
+ ]
+}

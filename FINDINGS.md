@@ -1,260 +1,197 @@
 # Findings
 
-Seven results, each stated with what was measured, what it means, and what
-bounds it. Full method and code in the linked module READMEs.
+Five results, each computed exactly rather than estimated, each stated with
+the conditions it holds under. Every figure below is checked against the files
+in `results/` by `scripts/check_claims.py`, which fails the build if the prose
+drifts from the numbers, if a required caveat is deleted, or if a simulated or
+uncalibrated figure appears on this page. Those live in
+[MODELED.md](MODELED.md) and are not citable as findings about the world.
+
+What the literature already had, and what these results add to it, is in
+[LITERATURE.md](LITERATURE.md). The short version: most of these are measured
+demonstrations of things that were suspected or known in practice, not
+discoveries, and each section says which.
 
 ---
 
-## 1. The demigod diameter bound gets looser exactly where you need it
+## 1. The demigod diameter bound overshoots every exactly enumerable group by 35 to 59 percent, and the overshoot is not a function of size
 
-Merino & Subercaseaux (FUN 2026, arXiv:2501.00144) bound a vertex-transitive
-graph's diameter by `D < 2μ`, where `μ` is the mean distance from the
-identity, and apply it to the 3x3x3 to get 36. They validate on that one
-puzzle. Nobody had measured how loose the factor-of-2 step actually is.
+Merino and Subercaseaux (FUN 2026, arXiv:2501.00144) bound a vertex-transitive
+graph's diameter `D` by `2 mu`, where `mu` is the mean distance from the
+identity, and apply it to the 3x3x3 to get 36 against a true 20. They
+validate on that one puzzle. Complete breadth-first search gives exact `D` and
+exact `mu` for every group small enough to enumerate, so the slack in the
+factor of two can be measured instead of assumed.
 
-Complete BFS on every puzzle group small enough to enumerate gives *exact* `D`
-and *exact* `μ`, so the slack is measured rather than assumed. The BFS
-reproduces four published God's numbers from scratch, which is the check that
-the means are trustworthy.
+| group | states | D | mu | D/mu | in the original five |
+|---|---|---|---|---|---|
+| 3x3x3 <U2,R2,F2> | 2,592 | 14 | 9.454 | 1.481 | added |
+| 3x3x3 <U,R2> | 14,400 | 20 | 14.570 | 1.373 | added |
+| 2x2x2 <U,R> HTM | 29,160 | 14 | 9.795 | 1.429 | added |
+| 2x2x2 <U,R> QTM | 29,160 | 17 | 12.005 | 1.416 | added |
+| 3x3x3 <U2,R2,F2,D2> | 165,888 | 16 | 11.635 | 1.375 | added |
+| Pyraminx <U,L,R> | 311,040 | 12 | 8.924 | 1.345 | added |
+| 3x3x3 square-turn | 663,552 | 15 | 10.134 | 1.480 | yes |
+| Pyraminx | 933,120 | 11 | 7.795 | 1.411 | yes |
+| Skewb | 3,149,280 | 11 | 8.364 | 1.315 | yes |
+| 2x2x2 HTM | 3,674,160 | 11 | 8.756 | 1.256 | yes |
+| 2x2x2 QTM | 3,674,160 | 14 | 10.666 | 1.313 | yes |
+| 3x3x3 HTM | 4.33e19 | 20 | 18.319 | 1.092 | yes |
 
-| puzzle | states | D | μ | D/μ | 2μ | excess |
-|---|---|---|---|---|---|---|
-| 3x3x3 square-turn | 663,552 | 15 | 10.134 | 1.480 | 20 | +5 |
-| Pyraminx | 933,120 | 11 | 7.795 | 1.411 | 15 | +4 |
-| Skewb | 3,149,280 | 11 | 8.364 | 1.315 | 16 | +5 |
-| 2x2x2 HTM | 3,674,160 | 11 | 8.756 | 1.256 | 17 | +6 |
-| 2x2x2 QTM | 3,674,160 | 14 | 10.666 | 1.313 | 21 | +7 |
-| 3x3x3 HTM | 4.33e19 | 20 | 18.319 | 1.092 | 36 | +16 |
+Across 11 exactly enumerable groups, D/mu lies between
+1.256 and 1.481, so `2 mu` overshoots the true diameter by
+35 to 59 percent even with a perfect solver and no sampling
+error. Every BFS reproduces its published diameter where one exists.
 
-**`D/μ` falls monotonically toward 1 as the group grows.** The distance
-distribution concentrates near the diameter, so `μ → D` and the bound
-approaches its own worst case, the full factor of 2, precisely on the puzzles
-whose diameters are unknown. It is tightest where we already know the answer.
+**Scope.** Groups up to 3,674,160 states. The 3x3x3 HTM row is not
+enumerated: its `mu` is the paper's mean solver length, an upper bound on the
+true mean, so its D/mu of 1.092 is a lower bound.
 
-Projected with Hirata's coupon-collector recursion (validated here against
-every exact mean, which he does not do), a flawless 4x4x4 run returns 72 HTM
-against constructive bounds of 67-82 already published.
+**Rescoped after an adversarial re-run.** An earlier version of this finding
+read, on five groups:
 
-→ [`twistlab/solvers/diameter/`](twistlab/solvers/diameter/README.md)
+> D/mu falls monotonically toward 1 as the group grows.
+
+Six more groups were added specifically to vary size and branching
+independently, and that claim failed. D/mu does tend to fall with size
+(Spearman correlation of -0.70 between log size and D/mu) but it is not a
+function of size: sorted by size it rises 3 times, and the same 2x2x2
+group gives 1.256 or 1.313 depending only on the turn metric. The
+superseded wording is in the repository history.
+
+**Relation to the literature.** Exact distance distributions for several of
+these puzzles are individually published, and concentration of the distance
+distribution on large groups has been reported directly. What is added here is
+the collected comparison of exact D/mu against the bound, across groups that
+vary size and branching separately. This is a measured demonstration, not a
+discovery.
+
+-> [`twistlab/solvers/diameter/`](twistlab/solvers/diameter/README.md), rerun with `twistlab dmu`
 
 ---
 
-## 2. On the 4x4x4, the bound's hypothesis may not hold at all
+## 2. On the 4x4x4, the bound's vertex-transitivity hypothesis fails
 
-`D < 2μ` requires vertex-transitivity, which the paper gets from "every Cayley
-graph is vertex-transitive". That needs every piece distinguishable. The
+`D < 2 mu` needs vertex-transitivity, which the paper gets from every Cayley
+graph being vertex-transitive. That needs distinguishable pieces. The
 4x4x4's four same-coloured centres per face are interchangeable, so visible
 states are cosets of the colour-preserving subgroup `H` and the graph is a
-Schreier coset graph, which inherits vertex-transitivity only if `H` is normal.
+Schreier coset graph, which is vertex-transitive only if `H` is normal.
 
-From the group computation: `|G| = 24·N·(4!)⁶/2`, matching Hirata's
-`N = 7.401e45` exactly, so `|H| = (4!)⁶/2` is an index-2 subgroup of `(S4)⁶`
-that still contains 3-cycles. Conjugating a 3-cycle of three U centres by a
-move sending one of them to another face lands outside `H`. **`H` is not
-normal.**
+From the group computation, `|G| = 24 N (4!)^6 / 2` exactly, matching Hirata's
+`N`, so `|H|` = 95,551,488: an index-2 subgroup of `(S4)^6` that still contains
+3-cycles. Conjugating a 3-cycle of three U centres by a move that sends one of
+them to another face leaves `H`, so `H` is not normal.
 
-That removes the proof, not necessarily the property, so the failure mode was
-tested directly on a 2x2x2 with opposite face colours merged, which
-manufactures the same defect in 25,515 enumerable states: 9 distinct distance
-profiles, eccentricities of both 8 and 9. **Provably not vertex-transitive.**
+That removes the proof, not necessarily the property, so the failure was
+tested on a 2x2x2 with opposite face colours merged, which has the same defect
+in 25,515 enumerable states. Vertices there have eccentricities 8 and
+9, which proves the graph is not vertex-transitive.
 
-The bound survived numerically there, but only because the solved state is an
-outlier further from everything than a typical vertex, which biases the
-estimate conservatively. That is luck, not a theorem.
+**Scope.** Every NxNxN with N >= 4 has interchangeable centres, so the
+argument applies to all of them. The demigod bound is not shown to be wrong
+there, only unjustified.
 
-→ [`twistlab/solvers/demigod_bound/`](twistlab/solvers/demigod_bound/README.md)
-
----
-
-## 3. The error is in the solver, not the sampling
-
-The published method spends its effort on sampling quality and the
-concentration inequality. Running the full pipeline on enumerable puzzles with
-an exact distance table as the "solver" pins solver error to zero, isolating
-everything else:
-
-| puzzle | D | bound | structural | sampling |
-|---|---|---|---|---|
-| Pyraminx | 11 | 15 | +4 | +0 |
-| 2x2x2 HTM | 11 | 17 | +6 | +0 |
-
-At 200k samples the Hoeffding pad is 0.12 moves. **Sampling contributes
-nothing.** Holding it fixed and degrading the solver instead shows the real
-exchange rate: every move of average solver overshoot costs exactly two moves
-of bound. The best published 4x4x4 solver averages 65 where `μ` is ~41, so it
-gives back ~48 moves before the factor-of-2 step even applies.
-
-→ [`twistlab/solvers/diameter/`](twistlab/solvers/diameter/README.md)
+-> [`twistlab/solvers/demigod_bound/`](twistlab/solvers/demigod_bound/README.md)
 
 ---
 
-## 4. A WCA `single` masks improvement rather than exaggerating it
+## 3. On enumerable groups, the bound's error is structural, not statistical
 
-Learning-curve analyses fit a curve to a competitor's results over time and
-report the rate. None checks whether the fit would recover a rate that was
-known. Simulating careers from known parameters and fitting them back:
+The method spends its effort on sampling quality and the concentration
+inequality. On the two test puzzles, with exact `mu`, `s` = 200,000 samples and
+`delta` = 1e-06:
 
-| data | rate bias |
-|---|---|
-| clean | -0.2% |
-| + best-of-5 | -12.3% |
-| + endogenous attendance | -11.8% |
-| + cutoffs | -12.2% |
+| puzzle | D | floor(2 mu) | structural excess | Hoeffding pad | sampling cost |
+|---|---|---|---|---|---|
+| Pyraminx | 11 | 15 | +4 | 0.12 moves | +0 |
+| 2x2x2 HTM | 11 | 17 | +6 | 0.13 moves | +0 |
 
-A recorded `single` is the minimum of five attempts, so it sits below the
-competitor's mean by a factor set by their consistency. Beginners are erratic
-and get flattered a lot; experts are consistent and barely benefit. Early times
-are pulled down harder, the observed curve flattens, and **fitted learning
-rates come out ~12% low** — the opposite direction from what selection effects
-would suggest. Attendance and cutoffs add nothing measurable.
+The factor of two costs 4 and 6 moves; the sampling costs nothing.
+Because the bound is `2` times the solver's mean, every move of average solver
+overshoot costs exactly two moves of bound, so solver quality, not
+statistics, is what decides whether the method is useful on a new puzzle.
 
-The correction uses data the export already has: single and average come from
-the *same* five attempts, so their ratio reads spread directly. That brings
-recovery to **+1.1%**. Assuming instead that consistency improves linearly over
-a career, the obvious first try, is *worse than no correction* at -37%.
-
-This bites two common hypotheses directly. "Did this competitor's improvement
-rate step up when they learned full OLL?" asks about the biased quantity, and
-learning an algorithm set improves consistency as much as speed, so the
-artefact moves in step with the hypothesis. "Do methods differ in variance
-controlling for mean?" is worse, since consistency is the thing distorting the
-singles.
-
-**Bound:** validated by parameter recovery in simulation. Never run on the real
-WCA export, which was unreachable during development.
-
-→ [`twistlab/analytics/`](twistlab/analytics/README.md)
+**Scope.** Deterministic given exact `mu`. On unenumerable puzzles `mu` is not
+available and this decomposition cannot be computed; the qualitative point
+rests on the identity above.
 
 ---
 
-## 5. Move count is not execution time
+## 4. The 4x4x4 OBTM <= 54 composition step holds under an independent implementation
 
-Meet-in-the-middle search proved nine taught PLL algorithms beatable on move
-count, one by eight moves. Under a grip cost model where execution time is the
-cheapest legal fingering (DP over move index and grip), with every parameter
-perturbed ±50% across 400 samples:
+Vladislav Kuznetsov's July 2026 result (MIT licensed,
+`AnanasClassic/4x4x4-obtm-54-research`) improves the 4x4x4 OBTM upper bound
+from 55 to 54 as `18 + 16 + 20`, labels it claim level D rather than E, and
+invites scrutiny of the metric composition. The composition rests on one
+sentence: every 3x3x3 face turn is one outer block turn of the 4x4x4.
 
-**None of the nine survives as a robust execution-time win.** Two are robustly
-*slower* than the taught algorithm; seven are undecided at the model's
-precision. The case saving the most moves (Na, eight) is a coin flip. The case
-saving the fewest (Rb, one) is the most robustly worse.
+twistlab's 4x4x4 is derived from cube geometry and shares no code with the
+claim, so it can test that sentence independently. The subgroup generated by
+the six outer single-layer turns has order
+88,580,102,706,155,225,088,000, exactly `|3x3x3| x 2048`, where
+2048 is the supercube centre-orientation group, invisible on a real 4x4x4. The
+20-move theorem therefore lifts with no metric surcharge.
 
-Move count and predicted time are close to uncorrelated across these rows.
-Whatever the community optimised these algorithms for over two decades, it was
-not move count.
+Because the order is exactly that and not twice it, the outer-turn subgroup
+contains no 4x4x4 parity state. The 20-move term is sound provided phase 3
+hands over a parity-free state, so the whole composition rests on the phase-3
+exit domain, the one term with no retained local certificate.
 
-**Bound:** the model is uncalibrated. Its seven parameters are plausible
-seconds, not fitted ones, so no single predicted time means anything and only
-verdicts stable under ±50% perturbation are reported.
+Re-hashing the claim's retained artifacts against the SHA-256 manifest in its
+own composition certificate: 3 of 8 present, 3 matching, 0 mismatched,
+5 held in the upstream release rather than in git. The retained phase-2
+depth histogram matches the published one. That is file integrity, not
+mathematics.
 
-→ [`twistlab/ergonomics/`](twistlab/ergonomics/README.md)
+**Scope.** Audits the composition and artifact integrity only. The 18 and the
+16 are not reproduced. The claim is not falsified.
 
----
-
-## 6. An independent audit of the 4x4x4 OBTM <= 54 claim
-
-A July 2026 result (`AnanasClassic/4x4x4-obtm-54-research`) improves the 4x4x4
-OBTM upper bound from 55 to 54 by composing three terms: a new 18 for phases
-1+2, Chen's 16 for phase 3, and the 20-move 3x3x3 HTM theorem. The author is
-careful about provenance — they label it "claim level D", state that the
-7.04e12-state phase-3 enumeration was not rerun locally, and explicitly invite
-scrutiny of the phase boundaries, parity handling, and metric composition.
-
-The 18 needs their SAT certificates and a 4.21 GB proof payload; the 16 has no
-local certificate anywhere, the author included. What twistlab *can* check
-independently is the composition step, because its 4x4x4 is derived from cube
-geometry rather than from the pinned upstream solver. Two codebases sharing no
-lineage is what makes the check worth anything.
-
-The premise under test is the sentence carrying the 20: *"Every such face turn
-is one outer block turn of the 4x4x4, so the theorem lifts without metric
-loss."* That is falsifiable, and it holds:
-
-```
-|<U,R,F,D,L,B>| on 4x4x4   88,580,102,706,155,225,088,000
-|3x3x3| x 2048             88,580,102,706,155,225,088,000
-```
-
-The 2048 is `4^6/2`, the supercube centre-orientation group, invisible on a
-real 4x4x4 because a face's four centres share a colour. Modulo that, the
-outer-turn subgroup *is* the 3x3x3 group, so the theorem lifts with no metric
-surcharge. Outer turns also leave reduction intact (0/300 broken centres,
-0/300 unpaired wings).
-
-**The useful part is what follows from the order being exactly that, and not
-twice it.** A 4x4x4 parity state — a single flipped edge, or two swapped edges
-— is not a 3x3x3 state, so if outer turns could reach one the order would
-double. They cannot, so the outer-turn subgroup contains no parity states.
-That cuts both ways: the 20-move term is sound *provided* phase 3 hands over a
-parity-free state, and worthless if it ever does not. **The entire composition
-therefore rests on the phase-3 exit domain, which is precisely the term with
-no retained local certificate.**
-
-A second, cheaper check ran alongside: re-hashing the claim's retained
-artifacts against the SHA-256 manifest in its own composition certificate.
-**Three of eight present, all matching, zero mismatches**; the other five are
-the multi-gigabyte artifacts held in the `proof-artifacts-v1` release rather
-than in git history, exactly as the repo documents. The retained phase-2 depth
-histogram also matches the published one
-(`6, 18, 270, 3654, 45646, 632858, 9044007`, summing to 9,726,459). That
-validates file integrity, not mathematics — but it would catch a silent
-substitution or a truncated artifact, and it came back clean.
-
-Verdict: the claim is not falsified, the composition premise this codebase can
-reach is sound, the retained artifacts are intact, and the one place to point
-further effort is a phase-3 exit-domain certificate.
-
-→ [`twistlab/audit/`](twistlab/audit/obtm54.py)
+-> [`twistlab/audit/`](twistlab/audit/README.md), rerun with `twistlab audit-obtm54`
 
 ---
 
-## 7. Optimising edge orientation on its own is almost always wrong
+## 5. Taking the shortest edge orientation is suboptimal in about three quarters of random scrambles, even when the solver picks the axis
 
-Domino Reduction is how modern low-move solutions are found, including the
-16-move world record. It runs EO (orient all edges) then DR (orient corners
-and place the E-slice edges). The natural move is to take the shortest EO and
-proceed. Exact tables for both phases — 2,048 and 1,082,565 coordinates, EO
-depth 7 matching Thistlethwaite's published G0→G1 maximum — make the cost of
-that choice measurable rather than anecdotal:
+Domino Reduction, the method behind the 16-move world record, first orients
+edges (EO) and then reaches the domino state (DR). Exact tables for both
+phases, and an exact IDA* search for the best total, measure what taking the
+shortest EO costs.
 
-| | |
-|---|---|
-| a shortest EO is suboptimal in | **34/40 states (85%)** |
-| mean cost of taking it | **1.57 moves** |
-| worst case | **4 moves** |
-| mean greedy total | 11.18 |
-| mean joint optimum | 9.60 |
+With all six axis assignments available, as a real solver would search them,
+the shortest EO is suboptimal in 34/44 scrambles (77%, 95% CI 63 to 87%),
+costing 1.23 moves on average and at most 3. Two or more moves are lost in
+16/44.
 
-In an event whose record is 16 and whose good results sit near 20, over a move
-of average loss is a real slice of the margin, and it is spent before the
-solve proper begins. This is the search-space fact behind the community advice
-to generate many EOs rather than the best one.
+**Rescoped after an adversarial re-run.** The original version fixed a single
+axis assignment. That fixed-axis figure replicates on a fresh
+sample (40/44, 91%, 95% CI 79 to 96%), but fixing the axis is an analyst
+choice that no solver makes, and letting the solver choose lowers the effect
+to the figure above. The headline number is the all-axis one.
 
-**A correction to how this was computed.** An earlier version enumerated every
-EO route within `eo* + 2` and capped itself at 200,000 routes. Deep states hit
-that cap, so the reported joint optimum was a minimum over a truncated sample
-and could be too high — a wrong number that looked fine, alongside a run that
-never finished. It is now an exact IDA\* search whose heuristic is
-`max(EO distance, DR distance under the full move set)`, both admissible
-lower bounds. The corrected gaps came out *larger* than the truncated ones.
+**Scope.** 44 scrambles, generated as 50-move random sequences from a fixed
+seed. WCA fewest-moves scrambles are random-state, so this is the relevant
+distribution, but it is not a sample of competition scrambles. "Suboptimal"
+means at least one move worse than the best total to the domino state.
 
-→ [`twistlab/fmc/`](twistlab/fmc/README.md)
+**Relation to the literature.** Strong fewest-moves solvers already generate
+many EOs rather than taking the shortest, and forum discussion argues for
+several 4-move EOs over one 2-move EO. This result quantifies that practice
+under exact optimality. It is a measured demonstration, not a discovery.
+
+-> [`twistlab/fmc/`](twistlab/fmc/README.md), test it on your own scrambles with
+`twistlab eo --scrambles yours.txt`
 
 ---
 
 ## Retracted
 
-An earlier version of this repo claimed its 660 HTM Megaminx diameter bound was
-the first published for that puzzle. **It is not.** The published bound is 116
-(Botz), with 194 older and 48 as the counting lower bound — all on
-speedsolving.com rather than arXiv, which is why the first literature pass
-missed them. 660 is 5.7x worse.
+> An earlier version of this repository claimed its 660 HTM Megaminx diameter
+> bound was the first published for that puzzle.
 
-What survives is narrower and worth stating precisely: 116 comes from a
-purpose-built multi-stage solver with hand-designed phases, while 660 comes
-from a generic stabilizer-chain algorithm applied to a puzzle definition
-derived from dodecahedron geometry, with no Megaminx-specific reasoning
-anywhere. The same code gives 45 for the Pyraminx unmodified. That measures the
-cost of generality, not the Megaminx.
-
-→ [`twistlab/solvers/minkwitz/`](twistlab/solvers/minkwitz/README.md)
+That was wrong. The published Megaminx upper bound is 116 (Botz), with 194
+older and 48 as the counting lower bound, all on speedsolving.com rather than
+arXiv, which is why the first literature pass missed them. 660 is 5.7 times
+worse. What survives is narrower: 660 comes from a generic stabilizer-chain
+algorithm applied to a puzzle derived from dodecahedron geometry, with no
+Megaminx-specific reasoning, and it measures the cost of that generality.

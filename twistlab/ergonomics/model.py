@@ -1,4 +1,8 @@
-"""Predicting execution time instead of counting moves.
+"""MODEL NOTICE: uncalibrated. Parameters are plausible seconds, not fitted
+ones, and every result carries provenance="model_uncalibrated". The grip-state
+DP is a reimplementation of prior community work; see LITERATURE.md.
+
+Predicting execution time instead of counting moves.
 
 The gap this exists to close showed up concretely in ``algdb/``: the
 move-optimal replacement for the Na-perm is 13 moves against the taught 21,
@@ -38,6 +42,8 @@ under a 50% parameter change is reported as undecided rather than as a result.
 """
 
 from __future__ import annotations
+
+PROVENANCE = "model_uncalibrated"
 
 from dataclasses import dataclass, field
 

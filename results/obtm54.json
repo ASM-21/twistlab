@@ -1,0 +1,14 @@
+{
+ "provenance": "exact_group_theory",
+ "outer_order": 88580102706155225088000,
+ "lift_exact": true,
+ "integrity": {
+  "present": 3,
+  "matching": 3,
+  "mismatched": 0,
+  "missing": 5,
+  "total": 8,
+  "layers_match": true
+ },
+ "integrity_provenance": "artifact_hash"
+}

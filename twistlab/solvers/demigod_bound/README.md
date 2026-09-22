@@ -5,13 +5,13 @@ method should not be applied to the 4x4x4.
 
 ## Contents
 
-- `estimator.py` — Hoeffding bound on the mean solve length, and the diameter
+- `estimator.py`, Hoeffding bound on the mean solve length, and the diameter
   bound `floor(2 * (xbar + pad))` that follows from it.
-- `vertex_transitivity.py` — tests whether a puzzle's *visible state* graph is
+- `vertex_transitivity.py`, tests whether a puzzle's *visible state* graph is
   vertex-transitive, and whether the colour stabilizer is normal.
-- `inequality_check.py` — direct verification of `D < 2*mu` on enumerable
+- `inequality_check.py`, direct verification of `D < 2*mu` on enumerable
   puzzles.
-- `budget.py` — sample-complexity arithmetic.
+- `budget.py`, sample-complexity arithmetic.
 
 ## The finding
 

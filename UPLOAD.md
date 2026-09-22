@@ -21,19 +21,18 @@ command-line `unzip` above rather than the Finder if they are missing.
 
 ---
 
-## 1. Fill in the three placeholders
+## 1. Identity is already filled in
 
-The repo ships with your GitHub handle, your name, and your surname left
-blank, because nobody else can fill those in. One command does all three:
+README, CITATION.cff, pyproject.toml, LICENSE and NOTICE already name Andrew
+Morrissey, github.com/ASM-21 and ORCID 0009-0004-8758-2687, and every commit is
+authored as `77601626+ASM-21@users.noreply.github.com`, the address GitHub
+attributes to the account. Check before pushing:
 
 ```bash
-./scripts/personalize.sh your-github-username "Your Full Name"
+git log --format='%an <%ae>' | sort -u
 ```
 
-It rewrites README.md, pyproject.toml, CITATION.cff and LICENSE, then verifies
-nothing was left behind and exits non-zero if anything was. That verification
-is the whole point: a stray placeholder in a citation file is the kind of
-thing nobody notices until someone tries to cite you.
+It must print exactly one line.
 
 ## 2. Confirm it works before you publish
 
@@ -73,7 +72,7 @@ git init
 git add -A
 git commit -m "twistlab: computational research on twisty puzzles"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/twistlab.git
+git remote add origin https://github.com/ASM-21/twistlab.git
 git push -u origin main
 ```
 
@@ -86,17 +85,19 @@ git push -u origin main
 
 On the repo page, click the gear icon beside "About".
 
-Description (this line shows in search results, so it leads with the finding
-rather than the tech):
+Description (under 160 characters so search results do not truncate it, and
+claim first rather than category first):
 
-> Measuring things about twisty puzzles that were previously assumed: diameter
-> bounds, algorithm optimality, execution-time modelling, fewest-moves search
+> Exact tests of twisty-puzzle claims: the demigod bound overshoots every enumerable group by 35-59%; shortest EO is suboptimal in 77% of random scrambles
+
+Website: leave blank, or link FINDINGS.md.
 
 Topics:
 
 ```
 twisty-puzzles  rubiks-cube  speedcubing  cubing
-group-theory  cayley-graph  gods-number  megaminx
+group-theory  cayley-graph  gods-number  fewest-moves
+reproducible-research  exact-search  falsification  combinatorics
 ```
 
 `twisty-puzzles` is deliberately first: about 19 repos carry it, against 749

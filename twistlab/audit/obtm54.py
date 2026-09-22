@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import pathlib
 import random
 
@@ -207,7 +208,11 @@ def main() -> None:
     print("   precisely the term with no retained local certificate, by the")
     print("   author's own admission.")
     print()
-    v = verify_certificates("/tmp/obtm")
+    v = verify_certificates(os.environ.get("TWISTLAB_OBTM_UPSTREAM", ""))
+    if not v["available"]:
+        print("5. Integrity: skipped. Set TWISTLAB_OBTM_UPSTREAM to a clone of")
+        print(f"   {UPSTREAM} to run it.")
+        print()
     if v["available"]:
         print("5. Integrity of the claim's own retained artifacts")
         print()

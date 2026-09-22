@@ -1,0 +1,37 @@
+twistlab
+Copyright 2026 Andrew Morrissey
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party work referenced, not redistributed
+----------------------------------------------
+
+The following are consulted or audited at run time. None of their files are
+included in this repository, and each keeps its own terms.
+
+* "A 54-move OBTM upper bound for the 4x4x4 cube", Vladislav Kuznetsov, 2026,
+  MIT License. https://github.com/AnanasClassic/4x4x4-obtm-54-research
+  (release proof-artifacts-v1). Audited by twistlab/audit/obtm54.py when
+  TWISTLAB_OBTM_UPSTREAM points at a local clone.
+
+* World Cube Association results. Not used. If twistlab/analytics/ is run on
+  the WCA export, results must carry the WCA's attribution: "This information
+  is based on competition results owned and maintained by the World Cube
+  Association, published at https://worldcubeassociation.org/results as of
+  <date>."
+
+* Published values used as external anchors (diameters, group orders, the
+  demigod bound, Hirata's estimates) are cited in FINDINGS.md and
+  LITERATURE.md and are facts, not redistributed works.
+
+Reachable but deliberately unused
+---------------------------------
+
+* SAuroux/wca-analysis practice-solve data: no license, personal data.
+* birthdayboycaleb/speedcubing-improvement-analysis: no license.
+
+Fonts
+-----
+
+assets/make_social_preview.py uses Big Shoulders, Instrument Sans and Geist
+Mono (SIL Open Font License). They are not vendored.

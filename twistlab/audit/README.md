@@ -20,7 +20,7 @@ upper bound from 55 to 54 via `18 + 16 + 20`.
 Audited: the composition step. **Result: sound.** The outer-turn subgroup is
 exactly `|3x3x3| x 2048`, so a 3x3x3 face turn is one OBTM move and the
 20-move theorem lifts without surcharge. Because it is exactly that and not
-twice it, the subgroup contains no parity states — which means the whole
+twice it, the subgroup contains no parity states, which means the whole
 composition depends on phase 3 delivering a parity-free state, the one term
 with no retained local certificate.
 
@@ -45,7 +45,7 @@ Not audited: the 18 (needs the claim's SAT certificates and a 3.45 GB proof
 payload) and the 16 (no local certificate exists anywhere, by the author's own
 account).
 
-The claim is not falsified. Full write-up as finding #6 in
+The claim is not falsified. Full write-up as finding 4 in
 [FINDINGS.md](../../FINDINGS.md).
 
 ## Attribution

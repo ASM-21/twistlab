@@ -1,23 +1,31 @@
 cff-version: 1.2.0
-message: "If you use this software or its results, please cite it as below."
-title: "twistlab: computational research on twisty puzzles"
+message: "If you use this software or its results, please cite the tagged release."
+title: "twistlab: exact tests of twisty-puzzle claims"
 abstract: >-
-  A research monorepo covering twisty-puzzle diameter bounds, algorithm
-  optimality, execution-time modelling, and fewest-moves search. Puzzles are
-  derived from 3D geometry rather than hand-typed permutations, and results are
-  validated against published God's numbers, group orders from Schreier-Sims,
-  and known-parameter recovery.
+  Exact measurements of claims about twisty puzzles. The demigod diameter
+  bound overshoots the true diameter by 35 to 59 percent on every exactly enumerable
+  group, and the overshoot is not a function of group size; the bound's
+  vertex-transitivity hypothesis fails on the 4x4x4; the 4x4x4 OBTM <= 54
+  composition step holds under an independent implementation; and taking the
+  shortest edge orientation is suboptimal in 77% of random scrambles. Puzzles
+  are derived from 3D geometry and results are checked against published
+  diameters, Schreier-Sims group orders, and independent implementations.
+type: software
 authors:
-  - family-names: "SURNAME"
-    given-names: "Andrew"
+  - given-names: "Andrew"
+    family-names: "Morrissey"
+    orcid: "https://orcid.org/0009-0004-8758-2687"
+repository-code: "https://github.com/ASM-21/twistlab"
+url: "https://github.com/ASM-21/twistlab"
+license: Apache-2.0
 version: 1.0.0
-date-released: 2026-09-03
-license: MIT
-repository-code: "https://github.com/USERNAME/twistlab"
+date-released: 2026-09-21
 keywords:
+  - twisty puzzles
   - Rubik's cube
-  - speedcubing
-  - group theory
   - Cayley graph
   - God's number
+  - diameter bound
   - fewest moves
+  - domino reduction
+  - reproducible research

@@ -7,7 +7,7 @@ exists now, what the next step actually is, and how you would know it worked.
 
 ## 1. Verify or falsify the 54-move 4x4x4 OBTM claim
 
-**Composition step DONE (see `twistlab/audit/obtm54.py` and FINDINGS #6).
+**Composition step DONE (see `twistlab/audit/obtm54.py` and FINDINGS.md finding 4).
 The 18 and the 16 remain open.**
 
 A July 2026 speedsolving post claims the 4x4x4 OBTM upper bound improves from
@@ -44,7 +44,7 @@ the higher-value target, because the audit shows the whole composition rests
 on it.
 
 The `proof-artifacts-v1` release page is reachable, so the 3.45 GB phase-1
-payload is obtainable given bandwidth and disk — the barrier is size and
+payload is obtainable given bandwidth and disk, the barrier is size and
 compute, not access. Reproducing the phase-2 BFS independently would require
 reimplementing the upstream solver's exact centre-code encoding, which is a
 substantial reverse-engineering job on its own.
@@ -56,32 +56,26 @@ specific step is shown to fail.
 
 ## 2. Run `twistlab/analytics/` on the real WCA export
 
-**A day, mostly plumbing. The estimator is already validated.**
+**Blocked on data access.** The routes tried, and the sources that were
+reachable but unusable, are listed once in the README under "The one open
+blocker". On an unrestricted machine this is a download plus a loader.
 
-Everything is built and tested; it has simply never seen data. Needed:
+Loader spec: TSV zip to a per-competitor series of (competition date, single,
+average). Export v2 replaced `results.value1-5` with a `result_attempts`
+table, renamed tables to snake_case, and changed `persons.id` to
+`persons.wca_id`, which breaks most v1-era analysis code. The fit already
+refuses to run on fewer than 30 independent competitors
+(`require_independent_units` in `twistlab/analytics/curves.py`).
 
-1. A v2 loader (TSV zip → per-competitor series of date, single, average).
-   Note v2 removed `results.value1-5` in favour of `result_attempts`, renamed
-   tables to snake_case, and changed `persons.id` to `persons.wca_id`.
-2. Rerun `analytics.validate` against real histories to check the residual
-   structure matches the simulator's assumptions — particularly lognormality
-   of attempt times, which is assumed and is directly testable from
-   `result_attempts`.
-
-The correction depends on per-competition single *and* average both being
-present, which is exactly what the v2 change affects.
-
-*Done when:* the best-of-5 bias is measured on real careers, not simulated
-ones. That is the point at which the finding becomes publishable.
-
----
+*Done when:* `twistlab/analytics/validate.py` runs on real careers and M1 in
+MODELED.md can move to FINDINGS.md.
 
 ## 3. Calibrate `twistlab/ergonomics/`
 
 **An afternoon of data collection. Turns seven "undecided" verdicts into answers.**
 
 The model structure is complete and the parameters are seven scalars. A few
-hundred timed executions would pin them down — a stackmat, or video with frame
+hundred timed executions would pin them down, a stackmat, or video with frame
 counting, over a set of algorithms chosen to separate the parameters (pure
 `<R,U>` for `flick`, algorithms with a forced regrip for `regrip`, half-turn
 versus quarter-turn pairs for `double`).
@@ -114,7 +108,7 @@ Domino Reduction landed in `twistlab/fmc/dr.py` and `twistlab/fmc/search.py` lat
 development and is **unverified**: the modules import, but `python -m
 fmc.search` did not finish inside the time budget available, and there are no
 tests for either. Treat them as a draft. First step is a timing profile and a
-correctness test against known DR cases, not new features — the block solver
+correctness test against known DR cases, not new features, the block solver
 in this same package was 78x slower than it should have been for a reason that
 only profiling revealed.
 
@@ -137,7 +131,7 @@ clone failed. Defaults must reproduce shipped results.
 Small state space relative to the 3x3x3 and plausibly tractable with the
 machinery in `twistlab/solvers/diameter/exact.py`, which already does complete BFS with
 disk caching. The catch is that Clock is not a face-turning puzzle, so it needs
-a new representation rather than a new `twistlab/core/` puzzle — pins and dials, not
+a new representation rather than a new `twistlab/core/` puzzle, pins and dials, not
 sticker permutations.
 
 *Done when:* a complete BFS produces a diameter and a depth distribution.
@@ -152,7 +146,7 @@ Nearest neighbour to work already done. The Minkwitz chain in
 `twistlab/solvers/minkwitz/` runs on any puzzle in `twistlab/core/` without modification, so a
 Kilominx definition in `twistlab/core/` gets an upper bound immediately. Given the
 Megaminx experience, expect the generic bound to be loose against a staged
-one — the interesting question is by how much on a smaller group.
+one, the interesting question is by how much on a smaller group.
 
 ---
 
@@ -174,7 +168,7 @@ representation problem is the whole project.
   capped at coverage 9 by a pure-Python ceiling of ~2-3M table entries).
 - **Prove the 3-cycle database optimal.** `twistlab/fmc/` algorithms are shortest-found,
   not proven optimal. `algdb`'s meet-in-the-middle engine could prove it per
-  case — hours, not minutes, at ~1000 corner cases.
+  case, hours, not minutes, at ~1000 corner cases.
 - **Edge 3-cycle coverage.** 1272/1760 (72%). Compute budget, not a structural
   limit; corner coverage is already complete at 1008/1008.
 - **Megaminx solver under 50 moves.** Would make a demigod bound on the

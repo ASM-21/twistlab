@@ -106,9 +106,9 @@ def main():
     print("  on the true mean, so D/mu is a lower bound and excess understated.")
     print("  Every other row is exact: BFS reproduces the published diameter.")
     print()
-    print("D/mu falls monotonically toward 1 as the group grows, so the method")
-    print("approaches its worst case (the full factor of 2) exactly on the")
-    print("puzzles whose diameters are unknown.")
+    print("D/mu tends to fall with size but is not a function of it: run")
+    print("`python -m twistlab.solvers.diameter.sweep` for the 11-group table")
+    print("that replaced the earlier monotone claim.")
 
     print()
     print()

@@ -1,0 +1,11 @@
+{
+ "provenance": "simulated_and_model_uncalibrated",
+ "wca_bias_best_of_5_pct": -12.3,
+ "wca_bias_clean_pct": -0.2,
+ "wca_naive_pct": -11.8,
+ "wca_corrected_pct": 1.1,
+ "ergo_candidates": 9,
+ "ergo_taught_faster": 2,
+ "ergo_undecided": 7,
+ "ergo_optimal_faster": 0
+}

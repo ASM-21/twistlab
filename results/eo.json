@@ -1,0 +1,25 @@
+{
+ "provenance": "exact_search",
+ "n": 44,
+ "seed": 20260903,
+ "fixed_axis": {
+  "k": 40,
+  "n": 44,
+  "pct": 91,
+  "ci_lo": 79,
+  "ci_hi": 96,
+  "gap_ge2": 26,
+  "mean_gap": 1.89,
+  "max_gap": 5
+ },
+ "all_axes": {
+  "k": 34,
+  "n": 44,
+  "pct": 77,
+  "ci_lo": 63,
+  "ci_hi": 87,
+  "gap_ge2": 16,
+  "mean_gap": 1.23,
+  "max_gap": 3
+ }
+}

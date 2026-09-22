@@ -47,34 +47,41 @@ only happens once.
 
 ---
 
-## 3. Create the repo and push
+## 3. Push the existing history and tag
+
+The zip already contains a git repository: three commits and the tag `v1.0`.
+**Do not run `git init` or make a fresh commit.** That would throw away the
+commit holding the superseded wording, which is what makes the rescoped
+findings inspectable, and it would drop the citable tag.
 
 **Option A, command line** (needs `gh`, the GitHub CLI):
 
 ```bash
-git init
-git add -A
-git commit -m "twistlab: computational research on twisty puzzles"
+cd twistlab
 git branch -M main
-gh repo create twistlab --public --source=. --push
+gh repo create ASM-21/twistlab --public --source=. --push
+git push origin v1.0
 ```
 
 **Option B, no CLI:**
 
-1. Go to https://github.com/new
-2. Name it `twistlab`, set it Public, and **do not** tick "Add a README",
-   "Add .gitignore", or "Choose a license". You already have all three, and
-   ticking them creates a merge conflict on your first push.
-3. Then locally:
+1. Go to https://github.com/new, name it `twistlab`, set it Public, and **do
+   not** tick "Add a README", "Add .gitignore" or "Choose a license". The repo
+   has all three and ticking them creates a conflict on the first push.
+2. Then:
 
 ```bash
-git init
-git add -A
-git commit -m "twistlab: computational research on twisty puzzles"
+cd twistlab
 git branch -M main
 git remote add origin https://github.com/ASM-21/twistlab.git
 git push -u origin main
+git push origin v1.0
 ```
+
+3. On the repo page, **Releases -> Draft a new release**, choose tag `v1.0`,
+   title it "twistlab v1.0", and paste the first paragraph of FINDINGS.md.
+   A release is what makes the tag citable, and it is what Zenodo archives if
+   you connect it for a DOI.
 
 **Do not use the drag-and-drop web uploader.** It skips dotfiles, so you lose
 `.github/workflows/tests.yml` and `.gitignore` without any warning.

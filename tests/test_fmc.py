@@ -298,7 +298,7 @@ def test_analytics_refuses_single_subject_sources():
     interval; the population fit must refuse instead."""
     import pytest
     from twistlab.analytics.curves import InsufficientUnits, require_independent_units
-    one_person = {"2012WEYE01": list(range(5000))}
+    one_person = {"subject-1": list(range(5000))}
     with pytest.raises(InsufficientUnits):
         require_independent_units(one_person)
     many = {f"p{i}": list(range(10)) for i in range(40)}

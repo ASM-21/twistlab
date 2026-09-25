@@ -54,13 +54,14 @@ The zip already contains a git repository: three commits and the tag `v1.0`.
 commit holding the superseded wording, which is what makes the rescoped
 findings inspectable, and it would drop the citable tag.
 
-**Option A, command line** (needs `gh`, the GitHub CLI):
+**Option A, one command.** It refuses to run on a dirty tree, checks the prose
+against the results first, renames the branch, creates the repo if `gh` is
+installed (otherwise it waits while you create an empty one), pushes, and then
+pushes the tag separately, which is the step people forget.
 
 ```bash
 cd twistlab
-git branch -M main
-gh repo create ASM-21/twistlab --public --source=. --push
-git push origin v1.0
+./scripts/push.sh
 ```
 
 **Option B, no CLI:**

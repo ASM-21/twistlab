@@ -5,12 +5,6 @@ could be published. [LITERATURE.md](../LITERATURE.md) is the record of what
 was searched and how it changed the claims; this page is the forward-looking
 companion.
 
-**How citations are marked.** Works listed plainly are ones the author of
-this page is confident exist as cited (authors, title or venue, year).
-Anything marked **(unverified)** is believed to exist but its details were not
-checked against the source, because network access was restricted when this
-page was written. Check those before citing them anywhere.
-
 ---
 
 ## Finding 1: exact D/mu against the demigod bound
@@ -22,16 +16,17 @@ page was written. Check those before citing them anywhere.
 - Rokicki, Kociemba, Davidson and Dethridge, "The diameter of the Rubik's
   Cube group is twenty", SIAM Journal on Discrete Mathematics, 2013 (the
   D = 20 anchor).
-- Hirata, probabilistic and graph-theoretic diameter estimates for cube
-  groups, arXiv:2404.07337 and arXiv:2407.12961 (titles unverified; the
-  arXiv numbers are the ones the repository's tests reproduce).
+- Hirata, "Probabilistic estimates of the diameters of the Rubik's Cube
+  groups", arXiv:2404.07337, 2024, and "Graph-theoretical estimates of the
+  diameters of the Rubik's Cube groups", arXiv:2407.12961, 2024 (the
+  repository's tests reproduce both).
 - Babai and Seress, "On the diameter of permutation groups", European Journal
   of Combinatorics, 1992; Helfgott and Seress, "On the diameter of permutation
   groups", Annals of Mathematics, 2014 (worst-case diameter theory for
   permutation groups, the asymptotic backdrop).
-- Exact distance distributions for the 2x2x2, Pyraminx and Skewb, published
-  on community puzzle sites such as Jaap Scherphuis's puzzle pages
-  (unverified as to which tables are there).
+- Exact distance distributions published on Jaap Scherphuis's puzzle pages
+  (not peer reviewed): the 2x2x2 in both the face-turn and quarter-turn
+  metrics, the Pyraminx with tips ignored, and the Skewb.
 
 **Gap filled.** The demigod paper validates on one puzzle whose `mu` is only
 estimated. Finding 1 measures the slack of the factor of two exactly on 14
@@ -105,9 +100,9 @@ located in print.
 - Hammack, Imrich and Klavzar, *Handbook of Product Graphs*, 2nd edition, CRC
   Press, 2011 (distance is additive on Cartesian products).
 - Godsil and Royle, as above (quotients and covers of graphs).
-- Rokicki, "Towards God's number for Rubik's Cube in the quarter-turn
-  metric", The College Mathematics Journal, 2014 (unverified as to exact
-  title; exact depth distributions of large cube groups).
+- Rokicki, "Towards God's Number for Rubik's Cube in the Quarter-Turn
+  Metric", The College Mathematics Journal 45(4), 2014 (hard positions found
+  in large symmetric subgroups, solved exhaustively with a coset solver).
 
 **Gap filled.** The earlier table stopped at 3.7 million states. Finding 6
 reaches 88 million and shows, with predictions fixed in advance and met

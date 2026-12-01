@@ -29,9 +29,12 @@ trangium's Movecount Coefficient Calculator.
 
 ## 3. Add exactly enumerable groups to finding 1
 
-Finding 1 would be most strengthened by groups between 10^7 and 10^9 states.
+Finding 6 added three groups of 75 to 88 million states, but they are a
+cover and a product chosen on purpose. Finding 1 would be most strengthened
+now by generic (non-product, non-cover) groups between 10^7 and 10^9 states.
 
-- **Start in:** `twistlab/solvers/diameter/sweep.py` (`GROUPS`).
+- **Start in:** `twistlab/solvers/diameter/large.py` (`LARGE`), which uses the
+  coordinate BFS in `coord.py`; small groups go in `sweep.py` (`GROUPS`).
 - **Finish line:** new rows in `results/dmu.json` via
   `python scripts/build_results.py dmu`, with `scripts/check_claims.py`
   passing after FINDINGS.md is updated to match.

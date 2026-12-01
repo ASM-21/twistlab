@@ -93,6 +93,8 @@ def expected(r: dict) -> dict[str, list[str]]:
             f"suboptimal in {aa['pct']}% of random scrambles (95% CI {aa['ci_lo']} to {aa['ci_hi']}%)",
             f"{d['exact_groups']} groups, up to {d['exact_max_states']:,} states",
             f"costs {py['structural']} to {c2['structural']} moves",
+            f"a {ch['index']}-fold cover leaves it at {L['ratio_corners_htm']:.3f}, "
+            f"an {L['rows'][0]['states'] // rows['Pyraminx']['states']}-fold product raises it to {L['ratio_pyraminx_tips']:.3f}",
         ],
         "MODELED.md": [
             f"{m['wca_bias_clean_pct']:+.1f}%", f"{m['wca_bias_best_of_5_pct']:+.1f}%",

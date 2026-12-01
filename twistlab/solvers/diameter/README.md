@@ -81,10 +81,36 @@ independently, and the claim failed: sorted by size, D/mu rises three times,
 and the same 2x2x2 group gives 1.256 or 1.313 depending only on the metric.
 
 What survives, stated in FINDINGS.md finding 1 and checked against
-`results/dmu.json`: across 11 exact groups D/mu stays between 1.256 and 1.481,
+`results/dmu.json`: across 14 exact groups D/mu stays between 1.255 and 1.481,
 so the demigod bound overshoots by 35 to 59 percent even with a perfect solver;
-there is a tendency to fall with size (Spearman -0.70) but not a law; and the
+there is a tendency to fall with size (Spearman -0.61) but not a law; and the
 only large group with a known diameter, the 3x3x3, sits at 1.092 or above.
+(Those figures were 11 groups, 1.256 and -0.70 before finding 6 added the
+three groups below.)
+
+## Above ten million states (finding 6)
+
+`coord.py` replaces sticker arrays with a dense integer index built from the
+piece decomposition in `twistlab/core/pieces.py`, so a ~10^8-state group fits
+in a one-byte depth array. `large.py` runs it on three groups chosen to grow
+a smaller group in a known way:
+
+```
+python -m twistlab.solvers.diameter.large     # ~80 s cold, instant from cache
+```
+
+| group | states | D | D/mu | structure |
+|---|---|---|---|---|
+| Pyraminx with tips | 75,582,720 | 15 | 1.434 | tipless Pyraminx x four triangles |
+| 3x3x3 corners HTM | 88,179,840 | 11 | 1.255 | 24-fold cover of the 2x2x2 HTM |
+| 3x3x3 corners QTM | 88,179,840 | 14 | 1.312 | 24-fold cover of the 2x2x2 QTM |
+
+The product's whole depth distribution is predicted exactly by convolution
+and the BFS matches it; the cover satisfies the inequalities a quotient
+forces (no state closer to solved than its image). The engine itself is
+checked by reproducing six finding-1 rows count for count. What it shows: a
+24-fold cover leaves D/mu unchanged to three decimals, and an 81-fold product
+raises it. Size is not sufficient to tighten the bound.
 
 The concentration argument below is still the reason to expect the bound to
 be loose on large puzzles, but it is an argument, not a measured trend.

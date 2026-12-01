@@ -16,7 +16,7 @@ twistlab findings
 
 ## Findings
 
-Five exact results. The full argument, with scope conditions and the
+Six exact results. The full argument, with scope conditions and the
 literature each one builds on, is in **[FINDINGS.md](FINDINGS.md)**.
 
 | # | result | scope |
@@ -26,15 +26,22 @@ literature each one builds on, is in **[FINDINGS.md](FINDINGS.md)**.
 | 3 | On enumerable groups the bound's error is structural, not statistical: sampling costs nothing, the factor of two costs 4 to 6 moves | exact `mu` |
 | 4 | The 4x4x4 OBTM <= 54 composition step holds under an independent implementation, and the claim's retained artifacts match its own hash manifest | composition and integrity only |
 | 5 | Taking the shortest edge orientation is suboptimal in 77% of random scrambles (95% CI 63 to 87%), even when the solver picks the axis | 44 scrambles |
+| 6 | Above ten million states D/mu follows how a group is built, not its size: a 24-fold cover leaves it at 1.255, an 81-fold product raises it to 1.434 | 3 groups, 75 to 88 million states |
 
 Findings 1 and 5 were **rescoped in place** after adversarial re-runs; the
 superseded wording is in the git history. One earlier claim is **retracted**
 at the bottom of FINDINGS.md.
 
+Who would use each finding outside this repository, and what they would do
+differently, is in [docs/PRACTITIONERS.md](docs/PRACTITIONERS.md). Where each
+one sits in the academic literature, and which is closest to a short paper,
+is in [docs/ACADEMIC.md](docs/ACADEMIC.md).
+
 ## The thread across them
 
 Each result is a case where a convenient summary misleads: twice the mean
-distance as a stand-in for the diameter, the shortest edge orientation as a
+distance as a stand-in for the diameter, group size as a stand-in for how
+tight that bound is, the shortest edge orientation as a
 stand-in for the shortest solution, and (in the modeled results) a WCA single
 as a stand-in for skill and move count as a stand-in for speed. The
 measurements say how far each proxy drifts and under what conditions.
@@ -101,7 +108,7 @@ twistlab eo --scrambles your_scrambles.txt
 | module | what it does |
 |---|---|
 | `twistlab/core/` | puzzles derived from 3D geometry, 2x2 through 7x7, Skewb, Pyraminx, Megaminx |
-| `twistlab/solvers/diameter/` | exact BFS, D/mu sweep, demigod pipeline |
+| `twistlab/solvers/diameter/` | exact BFS, D/mu sweep, demigod pipeline, coordinate BFS to ~10^8 states |
 | `twistlab/solvers/demigod_bound/` | vertex-transitivity checks |
 | `twistlab/solvers/minkwitz/` | generic complete solver with a deterministic bound |
 | `twistlab/audit/` | independent checks of other people's published claims |

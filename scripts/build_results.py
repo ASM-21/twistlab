@@ -38,6 +38,12 @@ def dmu():
     put("dmu", build())
 
 
+def dmu_large():
+    """Finding 6: three groups of 75-88 million states and their cross-checks."""
+    from twistlab.solvers.diameter.large import build
+    put("dmu_large", build())
+
+
 def eo():
     from twistlab.fmc.axes import summarize
     put("eo", summarize())
@@ -123,7 +129,7 @@ def modeled():
     })
 
 
-SECTIONS = {"dmu": dmu, "eo": eo, "decomposition": decomposition, "vt": vt,
+SECTIONS = {"dmu": dmu, "dmu_large": dmu_large, "eo": eo, "decomposition": decomposition, "vt": vt,
             "obtm": obtm, "modeled": modeled}
 
 if __name__ == "__main__":

@@ -33,6 +33,16 @@ centre problem for the demigod method on NxNxN cubes was found. Not settled:
 whether this is noted in the Schreier coset graph literature generally; it may
 well be standard there.
 
+**Finding 6 (D/mu above ten million states).** Added December 2026 and
+searched from memory and the sources already listed, not afresh, because
+network access was restricted. That distances add on a Cartesian product of
+graphs, and that a quotient map cannot lengthen distances, are standard graph
+theory. Changed: the finding is framed as the measured effect of those two
+standard constructions on the demigod bound's slack, not as a new property.
+Not settled: whether an exact depth distribution for the 3x3x3 corner group
+(all six faces, no corner fixed) is published; one likely is, in the cube
+enumeration community, but none was checked against.
+
 **Finding 4 (OBTM audit).** The claim's own documents already separate what
 was locally verified from what was relied on, and invite exactly this kind of
 check. Changed: the audit is framed as independent support for one step, not
@@ -72,6 +82,13 @@ results arXiv does not is why this file exists.
 - It audits one step of a published claim with an implementation that shares
   no code with it.
 - It turns a piece of fewest-moves folklore into a number with an interval.
+- It separates group size from group structure as causes of the bound's
+  slack, using two constructions whose effect is predictable in advance.
 
-Not there, and worth doing by someone: exact D/mu on groups between 10^7 and
-10^19 states, where the trend matters most and nothing here reaches.
+Per-finding positioning against the closest literature, the gap each one
+fills, and candidate venues are in [docs/ACADEMIC.md](docs/ACADEMIC.md).
+
+Not there, and worth doing by someone: exact D/mu on generic groups between
+10^9 and 10^19 states. Finding 6 reaches 8.8 x 10^7, but only on a cover and
+a product chosen to separate size from structure, so the question of what a
+typical large puzzle group does is still open.

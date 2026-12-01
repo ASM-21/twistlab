@@ -100,6 +100,33 @@
    "provenance": "exact_bfs"
   },
   {
+   "label": "Pyraminx with tips",
+   "states": 75582720,
+   "D": 15,
+   "mu": 10.4622,
+   "D_over_mu": 1.434,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "3x3x3 corners HTM",
+   "states": 88179840,
+   "D": 11,
+   "mu": 8.7641,
+   "D_over_mu": 1.255,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
+   "label": "3x3x3 corners QTM",
+   "states": 88179840,
+   "D": 14,
+   "mu": 10.6676,
+   "D_over_mu": 1.312,
+   "in_original_five": false,
+   "provenance": "exact_bfs"
+  },
+  {
    "label": "3x3x3 HTM",
    "states": 43252003274489856000,
    "D": 20,
@@ -109,14 +136,14 @@
    "D_over_mu": 1.092
   }
  ],
- "exact_groups": 11,
- "exact_min": 1.256,
+ "exact_groups": 14,
+ "exact_min": 1.255,
  "exact_max": 1.481,
- "exact_max_states": 3674160,
+ "exact_max_states": 88179840,
  "overshoot_min_pct": 35,
  "overshoot_max_pct": 59,
- "increases_when_sorted_by_size": 3,
- "spearman_logN_vs_ratio": -0.7,
+ "increases_when_sorted_by_size": 5,
+ "spearman_logN_vs_ratio": -0.61,
  "cube3_D_over_mu_lower_bound": 1.092,
  "provenance": "exact_bfs"
 }

@@ -6,7 +6,8 @@ Added after an adversarial re-run of finding #1, which originally claimed D/mu
 that D/mu falls monotonically with group size, on five groups. Six more
 exactly enumerable groups break that: D/mu is not a function of group size.
 The groups here are the original five plus subgroups chosen to vary size and
-branching independently.
+branching independently, plus three groups of 75 to 88 million states that
+need the coordinate BFS in ``coord.py`` (see ``large.py``).
 """
 
 from __future__ import annotations
@@ -77,6 +78,10 @@ def build() -> dict:
                      "mu": round(r.mean_distance, 4),
                      "D_over_mu": round(r.tightness, 3),
                      "in_original_five": orig, "provenance": "exact_bfs"})
+    from .large import large_rows
+    rows += [{k: v for k, v in r.items()
+              if k not in ("counts", "order_matches_published")}
+             for r in large_rows()]
     exact = sorted(rows, key=lambda r: r["states"])
     c3 = dict(CUBE3, D_over_mu=round(CUBE3["D"] / CUBE3["mu"], 3))
     ratios = [r["D_over_mu"] for r in exact]

@@ -21,7 +21,7 @@ literature each one builds on, is in **[FINDINGS.md](FINDINGS.md)**.
 
 | # | result | scope |
 |---|---|---|
-| 1 | The demigod bound `2 mu` overshoots the true diameter by 35 to 59 percent on every exactly enumerable group, and the overshoot is not a function of size | 11 groups, up to 3,674,160 states |
+| 1 | The demigod bound `2 mu` overshoots the true diameter by 35 to 59 percent on every exactly enumerable group, and the overshoot is not a function of size | 14 groups, up to 88,179,840 states |
 | 2 | On the 4x4x4 the bound's vertex-transitivity hypothesis fails, because interchangeable centres make the colour stabilizer non-normal | every NxNxN, N >= 4 |
 | 3 | On enumerable groups the bound's error is structural, not statistical: sampling costs nothing, the factor of two costs 4 to 6 moves | exact `mu` |
 | 4 | The 4x4x4 OBTM <= 54 composition step holds under an independent implementation, and the claim's retained artifacts match its own hash manifest | composition and integrity only |

@@ -2,6 +2,7 @@
 
     twistlab findings        print the citable findings
     twistlab dmu             exact D/mu across enumerable groups
+    twistlab dmu-large       D/mu on three groups of 75-88 million states
     twistlab eo [--scrambles FILE]   shortest-EO test, all six axis assignments
     twistlab audit-obtm54    independent audit of the 4x4x4 OBTM <= 54 claim
 """
@@ -19,6 +20,9 @@ def main(argv=None) -> None:
         print((pathlib.Path(__file__).resolve().parents[1] / "FINDINGS.md").read_text())
     elif cmd == "dmu":
         from twistlab.solvers.diameter.sweep import main as m
+        m()
+    elif cmd == "dmu-large":
+        from twistlab.solvers.diameter.large import main as m
         m()
     elif cmd == "eo":
         from twistlab.fmc.axes import main as m

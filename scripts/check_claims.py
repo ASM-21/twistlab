@@ -2,7 +2,7 @@
 
     python scripts/check_claims.py        # exit 1 on any violation
 
-Four checks, each of which has a test that injects the failure it catches
+Five checks, each of which has a test that injects the failure it catches
 (tests/test_claims_guard.py):
 
 1. DRIFT. Every figure the README and FINDINGS.md quote is rendered here from
@@ -14,6 +14,9 @@ Four checks, each of which has a test that injects the failure it catches
 4. PROVENANCE. Figures on the findings page must come from exact,
    deterministic or published results; no modeled figure may appear there, and
    every results file must declare its provenance.
+5. STRUCTURE. Finding 6 asserts that its structural cross-checks passed (the
+   product prediction, the cover inequalities, the published group orders);
+   if a rebuild of results/dmu_large.json says otherwise, the prose is stale.
 """
 
 from __future__ import annotations
@@ -31,7 +34,10 @@ CAVEATS = {
     "FINDINGS.md": ["not a function of size", "is a lower bound",
                     "all six axis assignments", "measured demonstration",
                     "file integrity, not", "The claim is not falsified",
-                    "not a sample of competition scrambles"],
+                    "not a sample of competition scrambles",
+                    "size is not sufficient",
+                    "not an estimate of D/mu on large puzzles in general",
+                    "not checked against a published value"],
     "README.md": ["never run on real WCA data", "not citable",
                   "rescoped in place", "retracted"],
     "MODELED.md": ["Not citable as findings about the world", "Substitution",
@@ -47,6 +53,10 @@ def load(root: pathlib.Path) -> dict:
 def expected(r: dict) -> dict[str, list[str]]:
     d, e, dec, vt, ob, m = (r["dmu"], r["eo"], r["decomposition"], r["vt"],
                             r["obtm54"], r["modeled"])
+    L = r["dmu_large"]
+    ch, cq, pr = L["cover_htm"], L["cover_qtm"], L["product"]
+    large = [f"| {x['label']} | {x['states']:,} | {x['D']} | {x['mu']:.3f} | "
+             f"{x['D_over_mu']:.3f} |" for x in L["rows"]]
     rows = {x["label"]: x for x in d["rows"]}
     aa, fa, it = e["all_axes"], e["fixed_axis"], ob["integrity"]
     py, c2 = dec["rows"]
@@ -67,6 +77,17 @@ def expected(r: dict) -> dict[str, list[str]]:
             f"{ob['outer_order']:,}",
             f"{it['present']} of {it['total']} present, {it['matching']} matching, "
             f"{it['mismatched']} mismatched",
+        ] + large + [
+            f"from {L['ratio_2x2_htm']:.3f} to {L['ratio_corners_htm']:.3f} in the half-turn",
+            f"from {L['ratio_2x2_qtm']:.3f} to {L['ratio_corners_qtm']:.3f} in the quarter-turn",
+            f"rises by {ch['mean_shift']} and {cq['mean_shift']} moves",
+            f"total variation distance {ch['total_variation']} apart",
+            f"{ch['index']} copies of each 2x2x2 state",
+            f"rises by {pr['D_tipped'] - pr['D_tipless']} and the mean over all states by "
+            f"{pr['mean_all_added']:.4f}",
+            f"from {L['ratio_pyraminx']:.3f} to {L['ratio_pyraminx_tips']:.3f}, toward",
+            f"from {L['spearman_before']:.2f} on {L['groups_before']} groups to "
+            f"{L['spearman_after']:.2f} on {L['groups_after']} groups",
         ],
         "README.md": shared + [
             f"suboptimal in {aa['pct']}% of random scrambles (95% CI {aa['ci_lo']} to {aa['ci_hi']}%)",
@@ -104,7 +125,7 @@ def check(root: pathlib.Path = ROOT) -> list[str]:
     for name, data in r.items():
         if "provenance" not in data:
             errs.append(f"PROVENANCE results/{name}.json has no provenance field")
-    for name in ("dmu", "eo", "decomposition", "vt", "obtm54"):
+    for name in ("dmu", "eo", "decomposition", "vt", "obtm54", "dmu_large"):
         if r.get(name, {}).get("provenance") not in EXACT:
             errs.append(f"PROVENANCE results/{name}.json is not exact but is "
                         f"quoted in FINDINGS.md")
@@ -126,6 +147,26 @@ def check(root: pathlib.Path = ROOT) -> list[str]:
         for b in BANNED:
             if b in body:
                 errs.append(f"OVERCLAIM {fname}: '{b}' outside a quotation")
+    L = r.get("dmu_large", {})
+    lines = [l.strip() for l in (root / "FINDINGS.md").read_text().splitlines()]
+    for row in L.get("rows", []):
+        want = (f"| {row['label']} | {row['states']:,} | {row['D']} | "
+                f"{row['mu']:.3f} | {row['D_over_mu']:.3f} |")
+        for l in lines:
+            if l.startswith(f"| {row['label']} |") and not l.startswith(want):
+                errs.append(f"DRIFT FINDINGS.md: table row '{l[:60]}' does not "
+                            f"match results/dmu_large.json")
+    checks = {"product prediction": L.get("product", {}).get("exact_match")}
+    for key in ("cover_htm", "cover_qtm"):
+        c = L.get(key, {})
+        checks[f"{key} D inequality"] = c.get("D_inequality_holds")
+        checks[f"{key} mean inequality"] = c.get("mean_inequality_holds")
+    for row in L.get("rows", []):
+        checks[f"{row['label']} published order"] = row.get("order_matches_published")
+    for what, ok in checks.items():
+        if ok is not True:
+            errs.append(f"STRUCTURE results/dmu_large.json: {what} did not pass, "
+                        f"but FINDINGS.md finding 6 says it did")
     findings = flat(unquoted((root / "FINDINGS.md").read_text()))
     for s in modeled_strings(r):
         if s in findings:

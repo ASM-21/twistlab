@@ -2,6 +2,8 @@
 
 ![twistlab](assets/social-preview.png)
 
+**Rule tested:** Published diameter bounds for twisty puzzles are tight. **Verdict: Fails.**
+
 twistlab measures things about twisty puzzles that are usually assumed, and
 checks each measurement against something it did not choose: a published
 God's number, a group order from Schreier-Sims, or an independent

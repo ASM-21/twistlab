@@ -5,6 +5,27 @@ exists now, what the next step actually is, and how you would know it worked.
 
 ---
 
+## Done: exact D/mu above ten million states (finding 6)
+
+**DONE (December 2026).** `twistlab/solvers/diameter/coord.py` is a
+coordinate BFS built from the geometry-derived piece decomposition, and
+`large.py` runs it on the Pyraminx with tips and the 3x3x3 corner group in
+both metrics (75 to 88 million states). Finding 1 now covers 14 groups, and
+finding 6 shows a 24-fold cover leaves D/mu unchanged while an 81-fold product
+raises it.
+
+**Next step.** A *generic* group in the 10^7 to 10^9 range, one that is
+neither a cover nor a product of something already measured. The 3x3x3
+`<U,R>` subgroup is the obvious candidate, but its corner and edge
+permutations are coupled, so the dense index here would be about 10^5 times
+larger than the group. It needs a ranked coordinate for the reachable
+permutation pairs (or a hash-based visited set) before it fits in memory.
+
+*Done when:* one generic group above 10^7 states has exact D and mu, and
+finding 1's Spearman figure includes it.
+
+---
+
 ## 1. Verify or falsify the 54-move 4x4x4 OBTM claim
 
 **Composition step DONE (see `twistlab/audit/obtm54.py` and FINDINGS.md finding 4).

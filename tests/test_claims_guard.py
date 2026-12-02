@@ -103,3 +103,52 @@ def test_missing_provenance_field_is_caught(repo):
     d.pop("provenance")
     p.write_text(json.dumps(d))
     assert any("no provenance field" in x for x in _checker()(repo))
+
+
+# ------------------------------------------------------------ finding 6
+
+
+def test_drift_in_large_group_results_is_caught(repo):
+    p = repo / "results" / "dmu_large.json"
+    d = json.loads(p.read_text())
+    d["cover_htm"]["total_variation"] += 0.01
+    d["spearman_after"] = -0.75
+    p.write_text(json.dumps(d))
+    errs = _checker()(repo)
+    assert any("total variation distance" in x for x in errs)
+    assert any("groups to" in x for x in errs)
+
+
+def test_drift_in_large_group_table_is_caught(repo):
+    # the row appears in two tables; drifting only one copy must still fail
+    _edit(repo / "FINDINGS.md", "| 3x3x3 corners HTM | 88,179,840 | 11 | 8.764 |",
+          "| 3x3x3 corners HTM | 88,179,840 | 11 | 8.765 |")
+    assert any(x.startswith("DRIFT FINDINGS.md") for x in _checker()(repo))
+
+
+@pytest.mark.parametrize("path", [("product", "exact_match"),
+                                  ("cover_htm", "D_inequality_holds"),
+                                  ("cover_qtm", "mean_inequality_holds")])
+def test_failed_structural_check_is_caught(repo, path):
+    p = repo / "results" / "dmu_large.json"
+    d = json.loads(p.read_text())
+    d[path[0]][path[1]] = False
+    p.write_text(json.dumps(d))
+    assert any(x.startswith("STRUCTURE") for x in _checker()(repo))
+
+
+def test_unpublished_group_order_is_caught(repo):
+    p = repo / "results" / "dmu_large.json"
+    d = json.loads(p.read_text())
+    d["rows"][0]["order_matches_published"] = False
+    p.write_text(json.dumps(d))
+    assert any("published order" in x for x in _checker()(repo))
+
+
+def test_deleted_finding6_scope_is_caught(repo):
+    import re
+    p = repo / "FINDINGS.md"
+    t, n = re.subn(r"size\s+is\s+not\s+sufficient", "size is sufficient", p.read_text())
+    assert n >= 1
+    p.write_text(t)
+    assert any("size is not sufficient" in x for x in _checker()(repo))

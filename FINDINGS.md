@@ -1,6 +1,6 @@
 # Findings
 
-Five results, each computed exactly rather than estimated, each stated with
+Six results, each computed exactly rather than estimated, each stated with
 the conditions it holds under. Every figure below is checked against the files
 in `results/` by `scripts/check_claims.py`, which fails the build if the prose
 drifts from the numbers, if a required caveat is deleted, or if a simulated or
@@ -36,14 +36,18 @@ factor of two can be measured instead of assumed.
 | Skewb | 3,149,280 | 11 | 8.364 | 1.315 | yes |
 | 2x2x2 HTM | 3,674,160 | 11 | 8.756 | 1.256 | yes |
 | 2x2x2 QTM | 3,674,160 | 14 | 10.666 | 1.313 | yes |
+| Pyraminx with tips | 75,582,720 | 15 | 10.462 | 1.434 | added (finding 6) |
+| 3x3x3 corners HTM | 88,179,840 | 11 | 8.764 | 1.255 | added (finding 6) |
+| 3x3x3 corners QTM | 88,179,840 | 14 | 10.668 | 1.312 | added (finding 6) |
 | 3x3x3 HTM | 4.33e19 | 20 | 18.319 | 1.092 | yes |
 
-Across 11 exactly enumerable groups, D/mu lies between
-1.256 and 1.481, so `2 mu` overshoots the true diameter by
+Across 14 exactly enumerable groups, D/mu lies between
+1.255 and 1.481, so `2 mu` overshoots the true diameter by
 35 to 59 percent even with a perfect solver and no sampling
 error. Every BFS reproduces its published diameter where one exists.
 
-**Scope.** Groups up to 3,674,160 states. The 3x3x3 HTM row is not
+**Scope.** Groups up to 88,179,840 states; the three above ten million
+are finding 6. The 3x3x3 HTM row is not
 enumerated: its `mu` is the paper's mean solver length, an upper bound on the
 true mean, so its D/mu of 1.092 is a lower bound.
 
@@ -53,9 +57,10 @@ read, on five groups:
 > D/mu falls monotonically toward 1 as the group grows.
 
 Six more groups were added specifically to vary size and branching
-independently, and that claim failed. D/mu does tend to fall with size
-(Spearman correlation of -0.70 between log size and D/mu) but it is not a
-function of size: sorted by size it rises 3 times, and the same 2x2x2
+independently, and that claim failed. Three more above ten million states,
+in finding 6, weaken the size tendency further. D/mu does tend to fall with size
+(Spearman correlation of -0.61 between log size and D/mu) but it is not a
+function of size: sorted by size it rises 5 times, and the same 2x2x2
 group gives 1.256 or 1.313 depending only on the turn metric. The
 superseded wording is in the repository history.
 
@@ -181,6 +186,74 @@ under exact optimality. It is a measured demonstration, not a discovery.
 
 -> [`twistlab/fmc/`](twistlab/fmc/README.md), test it on your own scrambles with
 `twistlab eo --scrambles yours.txt`
+
+---
+
+## 6. Above ten million states, D/mu follows how a group is built, not how big it is
+
+LITERATURE.md named the open gap in finding 1: nothing measured between
+3.7 million and 10^19 states, which is where a size trend would matter. A
+coordinate BFS (`twistlab/solvers/diameter/coord.py`) reaches three groups of
+75 to 88 million states exactly. Each was picked because it grows a smaller
+group in a known way, so size can be separated from structure.
+
+| group | states | D | mu | D/mu | built from |
+|---|---|---|---|---|---|
+| Pyraminx with tips | 75,582,720 | 15 | 10.462 | 1.434 | Pyraminx x four triangles (81x) |
+| 3x3x3 corners HTM | 88,179,840 | 11 | 8.764 | 1.255 | a 24-fold cover of the 2x2x2 HTM |
+| 3x3x3 corners QTM | 88,179,840 | 14 | 10.668 | 1.312 | a 24-fold cover of the 2x2x2 QTM |
+
+**A cover 24 times larger leaves D/mu where it was.** The 3x3x3 corners turn
+all six faces and hold no corner fixed, so they are the 2x2x2 plus whole-cube
+orientation. D/mu goes from 1.256 to 1.255 in the half-turn metric and from
+1.313 to 1.312 in the quarter-turn metric. The diameter does not
+change, the mean distance over all states rises by 0.0086 and 0.0012 moves,
+and the two depth distributions are a total variation distance 0.0029 apart.
+Orientation is almost free: the 24 copies of each 2x2x2 state sit at nearly
+the same depth.
+
+**A product 81 times larger moves D/mu up.** Tip turns act only on their own
+tip, so the tipped Pyraminx is the Cartesian product of the tipless one with
+four triangles, and distances add. The diameter rises by 4 and the mean over
+all states by 2.6667, exactly four times the triangle's 2/3, so D/mu goes
+from 1.411 to 1.434, toward the triangle's own ratio of 1.5. Size
+grew 81-fold and the bound got looser.
+
+**The size tendency weakens.** The Spearman correlation between log size and
+D/mu goes from -0.70 on 11 groups to -0.61 on 14 groups. Taken together, size
+is not sufficient to drive D/mu toward 1. The low 3x3x3 figure of finding 1
+cannot be read as the end of a size trend measured here; whatever drives it,
+it is not size alone.
+
+**Adversarial checks.** Each would have caught a wrong table or a wrong
+claim, and each passed:
+
+- The product structure predicts the tipped Pyraminx's whole depth
+  distribution as the tipless one convolved four times with [1, 2]. The BFS
+  matches that prediction exactly at every depth.
+- A cover can only lengthen distances, so the corners must satisfy
+  D >= 11 (HTM) and D >= 14 (QTM) and a mean no lower than the 2x2x2's. All
+  four inequalities hold; the diameters meet them with equality.
+- The coordinate space imposes no parity or twist constraint, so the group
+  order is an output rather than an input. Both orders match the published
+  counts (75,582,720 and 8! x 3^7).
+- The same engine reproduces the six finding-1 rows it can reach, count by
+  count (`tests/test_coord_bfs.py`).
+
+**Scope.** Two constructions chosen to separate size from structure. This
+shows that size is not sufficient; it is not an estimate of D/mu on large
+puzzles in general, and generic groups of this size may behave differently.
+The corners diameters were not checked against a published value, since none
+was located while network access was restricted; their anchors are the group
+order and the cover inequalities.
+
+**Relation to the literature.** Additivity of distance on Cartesian products
+and the distance-shortening property of graph quotients are standard graph
+theory. What is added is their measured effect on the demigod bound's slack
+at a size the earlier table did not reach. This is a measured demonstration,
+not a discovery.
+
+-> [`twistlab/solvers/diameter/large.py`](twistlab/solvers/diameter/large.py), rerun with `twistlab dmu-large`
 
 ---
 

@@ -1,0 +1,31 @@
+{
+  "title": "twistlab: exact tests of twisty-puzzle claims",
+  "upload_type": "software",
+  "description": "Exact measurements of claims about twisty puzzles. The demigod diameter bound overshoots the true diameter by 35 to 59 percent on every exactly enumerable group, and the overshoot is not a function of group size; the bound's vertex-transitivity hypothesis fails on the 4x4x4; the 4x4x4 OBTM <= 54 composition step holds under an independent implementation; and taking the shortest edge orientation is suboptimal in 77% of random scrambles. Puzzles are derived from 3D geometry and results are checked against published diameters, Schreier-Sims group orders, and independent implementations.",
+  "creators": [
+    {
+      "name": "Morrissey, Andrew",
+      "orcid": "0009-0004-8758-2687"
+    }
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "twisty puzzles",
+    "Rubik's cube",
+    "Cayley graph",
+    "God's number",
+    "diameter bound",
+    "fewest moves",
+    "domino reduction",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ASM-21/twistlab",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "This is independent personal work, done on my own time. It is not connected to my employer and uses no employer data, information or resources."
+}

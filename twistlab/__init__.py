@@ -6,4 +6,4 @@ God's number, a group order from Schreier-Sims, or a parameter the experiment
 knew in advance.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

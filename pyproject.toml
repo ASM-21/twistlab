@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "twistlab"
-version = "1.0.0"
+version = "1.1.0"
 description = "Exact tests of twisty-puzzle claims: the demigod bound overshoots every enumerable group by 35-59%; shortest EO is suboptimal in 77% of random scrambles"
 readme = "README.md"
 requires-python = ">=3.10"

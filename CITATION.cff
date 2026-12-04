@@ -18,8 +18,8 @@ authors:
 repository-code: "https://github.com/ASM-21/twistlab"
 url: "https://github.com/ASM-21/twistlab"
 license: Apache-2.0
-version: 1.0.0
-date-released: 2026-09-21
+version: 1.1.0
+date-released: "2026-12-04"
 keywords:
   - twisty puzzles
   - Rubik's cube

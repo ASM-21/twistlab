@@ -1,5 +1,7 @@
 # twistlab: the demigod diameter bound overshoots every enumerable twisty puzzle by 35 to 59 percent
 
+[![DOI](https://zenodo.org/badge/1393034959.svg)](https://zenodo.org/badge/latest-doi/1393034959)
+
 ![twistlab](assets/social-preview.png)
 
 **Rule tested:** Published diameter bounds for twisty puzzles are tight. **Verdict: Fails.**

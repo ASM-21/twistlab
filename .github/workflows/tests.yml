@@ -23,6 +23,12 @@ jobs:
       # fast suite only; the slow suite runs full BFS over million-state
       # groups and takes several minutes
       - run: pip install .
+      # The quickstart installs non-editable, so check the installed copy, not
+      # the checkout: the console script imports from site-packages.
+      - name: installed CLI and package data
+        run: |
+          twistlab findings > /dev/null
+          cd "$RUNNER_TEMP" && python -c "import importlib.resources as r; assert (r.files('twistlab.algdb') / 'algs.sqlite').is_file()"
       - name: claims check (prose must match results/)
         run: python scripts/check_claims.py
       - run: python -m pytest -q

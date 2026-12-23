@@ -22,11 +22,13 @@ import pathlib
 import random
 import time
 
+from twistlab.paths import results_dir
+
 from .dr import PIECES, dr_lower_phase, dr_phase, eo_coord, eo_phase
 from .search import greedy_optimum, joint_optimum
 
 SEED = 20260903
-OUT = pathlib.Path(__file__).resolve().parents[2] / "results" / "eo_axes.jsonl"
+OUT = results_dir() / "eo_axes.jsonl"
 _X = {"F": "U", "U": "B", "B": "D", "D": "F", "R": "R", "L": "L"}
 _Y = {"R": "F", "F": "L", "L": "B", "B": "R", "U": "U", "D": "D"}
 _AXIS = {"U": "UD", "D": "UD", "R": "RL", "L": "RL", "F": "FB", "B": "FB"}
@@ -81,6 +83,7 @@ def extend(budget_s: float = 230, out: pathlib.Path = OUT, limit: int = 200,
            source: list | None = None) -> int:
     eo, dr, low = eo_phase(), dr_phase(), dr_lower_phase()
     orient = orientations()
+    out.parent.mkdir(parents=True, exist_ok=True)
     done = sum(1 for _ in open(out)) if out.exists() else 0
     t0 = time.time()
     for i, seq in enumerate(source if source is not None else scrambles(limit)):

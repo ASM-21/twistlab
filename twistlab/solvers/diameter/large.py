@@ -44,17 +44,16 @@ from __future__ import annotations
 
 import json
 import math
-import pathlib
-
 import numpy as np
 
 from twistlab.core import get_puzzle
 from twistlab.core.pieces import decompose, piece_kinds
+from twistlab.paths import results_dir
 
 from .coord import bfs_counts, build_space, summarize
 from .exact import _load_cache, _save_cache
 
-OUT = pathlib.Path(__file__).resolve().parents[3] / "results" / "dmu_large.json"
+OUT = results_dir() / "dmu_large.json"
 
 # label, puzzle, bases, metric, slot kind (None = every piece), published order
 LARGE = [
@@ -186,6 +185,7 @@ def build(cache: bool = True) -> dict:
 
 def main() -> None:
     res = build()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1) + "\n")
     for r in res["rows"]:
         print(f"  {r['label']:22s} N={r['states']:>12,}  D={r['D']:>2}  "

@@ -35,3 +35,8 @@ Issues = "https://github.com/ASM-21/twistlab/issues"
 
 [tool.setuptools.packages.find]
 include = ["twistlab*"]
+
+# The ergonomics ranking reads this database; without the line, `pip install .`
+# leaves it out of the installed package.
+[tool.setuptools.package-data]
+"twistlab.algdb" = ["algs.sqlite"]

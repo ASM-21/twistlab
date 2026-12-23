@@ -9,7 +9,6 @@
 
 from __future__ import annotations
 
-import pathlib
 import sys
 
 
@@ -17,7 +16,13 @@ def main(argv=None) -> None:
     argv = list(sys.argv[1:] if argv is None else argv)
     cmd = argv.pop(0) if argv else "help"
     if cmd == "findings":
-        print((pathlib.Path(__file__).resolve().parents[1] / "FINDINGS.md").read_text())
+        from twistlab.paths import FINDINGS_URL, repo_root
+        path = repo_root() / "FINDINGS.md"
+        if not path.is_file():
+            sys.exit(f"FINDINGS.md not found in {path.parent}. Run this from a "
+                     f"clone of the repository, set TWISTLAB_ROOT to one, or "
+                     f"read it at {FINDINGS_URL}")
+        print(path.read_text(encoding="utf-8"))
     elif cmd == "dmu":
         from twistlab.solvers.diameter.sweep import main as m
         m()

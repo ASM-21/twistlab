@@ -14,14 +14,13 @@ from __future__ import annotations
 
 import json
 import math
-import pathlib
-
 import twistlab.core.puzzle as cp
 from twistlab.core import get_puzzle
+from twistlab.paths import results_dir
 
 from .exact import bfs_full
 
-OUT = pathlib.Path(__file__).resolve().parents[3] / "results" / "dmu.json"
+OUT = results_dir() / "dmu.json"
 
 
 def _sub(base, gens, label):
